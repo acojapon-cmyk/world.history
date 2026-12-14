@@ -252,6 +252,13 @@ THEMES = [
     dict(id="cuban-missile-crisis", icon="🚀", title="キューバ危機", era="1962",
          desc="ソ連がキューバに核ミサイルを運び込み、米ソが核戦争の寸前まで向き合った13日間",
          related=["country/usa", "country/russia", "country/turkey", "country/italy", "country/japan"]),
+    dict(id="american-revolution", icon="🦅", title="アメリカ独立戦争", era="1775〜1783",
+         desc="「代表なくして課税なし」から独立宣言、ヨークタウンの勝利、合衆国憲法まで",
+         related=["country/usa", "country/uk", "country/france", "country/canada", "country/spain", "country/germany"]),
+    dict(id="french-revolution", icon="🇫🇷", title="フランス革命", era="1789〜1799",
+         desc="バスティーユ襲撃と人権宣言から、王の処刑、恐怖政治、ナポレオンの登場まで",
+         related=["country/france", "country/austria", "country/uk", "country/belgium", "country/italy",
+                  "country/switzerland", "country/spain", "country/germany", "country/japan"]),
 ]
 
 AREA_META = {
