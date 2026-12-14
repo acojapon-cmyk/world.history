@@ -158,3 +158,40 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
 }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map-link { font-size: .85rem; margin: .4rem 0 0; }
+
+/* 肉付けしたページ用 */
+.summary {
+  font-size: 1rem; background: var(--paper);
+  border-left: 5px solid var(--accent); border-radius: 8px;
+  padding: .8rem 1rem; margin: 0 0 1rem;
+}
+.facet h3 { font-size: 1rem; margin: .9rem 0 .2rem; }
+.facet h3 small { font-weight: normal; color: var(--muted); font-size: .78rem; margin-left: .3rem; }
+.facet h3 a { color: var(--accent); }
+.facet p { margin: .3rem 0; }
+.person, .item { border-top: 1px solid var(--line); padding-top: .2rem; }
+.person:first-of-type, .item:first-of-type { border-top: 0; }
+.tag {
+  display: inline-block; font-size: .7rem; font-weight: 600;
+  color: #fff; background: var(--accent);
+  border-radius: 4px; padding: 0 .4rem; margin-right: .4rem; vertical-align: .12em;
+}
+.steps { list-style: none; margin: .6rem 0; padding: 0 0 0 .9rem; border-left: 3px solid var(--line); }
+.steps li { position: relative; margin: 0 0 .55rem; padding-left: .3rem; font-size: .92rem; }
+.steps li::before {
+  content: ""; position: absolute; left: -1.38rem; top: .55rem;
+  width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent);
+}
+.steps span { display: block; font-weight: 700; color: var(--accent); font-size: .82rem; }
+.note { font-size: .85rem; color: var(--muted); }
+.series {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: .6rem 1rem .9rem; margin-bottom: 1rem;
+}
+.series p { margin: 0 0 .4rem; font-size: .8rem; color: var(--muted); }
+.series div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.series a {
+  text-decoration: none; font-size: .9rem; padding: .25rem .8rem;
+  border: 1px solid var(--accent); color: var(--accent); border-radius: 999px;
+}
+.series a[aria-current] { background: var(--accent); color: #fff; }
