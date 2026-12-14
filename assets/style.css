@@ -279,3 +279,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
 .mini-table th, .mini-table td { border-bottom: 1px solid var(--line); padding: .35rem .4rem; text-align: left; vertical-align: top; }
 .mini-table th { color: var(--accent); font-size: .8rem; white-space: nowrap; }
 .mini-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+/* hidden 属性は display 指定より優先（年表のエリア絞り込み用） */
+[hidden] { display: none !important; }
