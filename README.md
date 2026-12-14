@@ -12,6 +12,7 @@
 | `chronology.html` | 世界史年表（各ページの年表から自動でまとめる） |
 | `civ/<id>.html` | 文明ごとのページ（いつ／どこ／誰／何を残したか／宗教／どことつながったか） |
 | `country/<id>.html` | 国ごとのページ（近現代）。前の時代の文明ページへリンク |
+| `theme/<id>.html` | テーマページ（例：大航海時代）。手書きで、`tools/build.py` の `THEMES` に登録するとトップ・年表・関連ページにリンクが付く |
 | `assets/` | 共通のCSSとJavaScript |
 | `data/ancient_reference.xlsx` | 元になる一覧表（シート1：古代〜近世、シート2：近現代） |
 | `tools/build.py` | エクセルからメインページと文明ページのひな形を作るスクリプト |

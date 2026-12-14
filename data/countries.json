@@ -342,7 +342,8 @@
   "prev": [
    "indus",
    "maurya",
-   "gupta"
+   "gupta",
+   "mughal"
   ]
  },
  {
@@ -359,7 +360,8 @@
   "lat": 33.684,
   "lon": 73.048,
   "prev": [
-   "indus"
+   "indus",
+   "mughal"
   ]
  },
  {
@@ -500,6 +502,7 @@
   "prev": [
    "olmec",
    "maya",
+   "aztec",
    "spanish-empire"
   ]
  },
@@ -519,6 +522,7 @@
   "prev": [
    "chavin",
    "nazca",
+   "inca",
    "spanish-empire"
   ]
  },
