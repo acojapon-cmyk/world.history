@@ -170,7 +170,11 @@ THEMES = [
     dict(id="afghan-war", icon="⛰️", title="アフガン戦争", era="1979〜2021",
          desc="ソ連の侵攻、タリバンの台頭、9・11とアメリカの20年戦争。中村哲の用水路",
          related=["country/pakistan", "country/iran", "country/russia", "country/usa",
-                  "country/uk", "country/saudi-arabia", "country/japan", "civ/mughal"]),
+                  "country/uk", "country/saudi-arabia", "country/japan", "civ/mughal"]),    dict(id="reformation", icon="✝️", title="宗教改革と宗教戦争", era="1517〜1648",
+         desc="ルターの95か条からユグノー戦争、三十年戦争まで。カトリックとプロテスタントの分裂",
+         related=["country/germany", "country/france", "country/uk", "country/spain", "country/czechia",
+                  "country/italy", "country/usa", "civ/tudor-stuart", "civ/scotland",
+                  "civ/spanish-empire", "civ/england-medieval"]),
 ]
 
 AREA_META = {
