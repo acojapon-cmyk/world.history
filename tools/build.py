@@ -269,6 +269,9 @@ THEMES = [
     dict(id="basque", icon="🏔️", title="バスク独立運動", era="1959〜2018",
          desc="ヨーロッパ最古の言葉を守る人びと。ゲルニカ爆撃、ETAのテロ、そして武装闘争の終わり",
          related=["country/spain", "country/france", "civ/spanish-empire"]),
+    dict(id="katyn", icon="🌲", title="カチンの森虐殺事件", era="1940",
+         desc="ソ連が約2万2000人のポーランド人将校や知識人を銃殺した事件と、50年続いたうそ",
+         related=["country/poland", "country/russia", "country/ukraine", "country/belarus", "country/germany"]),
 ]
 
 AREA_META = {
