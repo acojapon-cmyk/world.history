@@ -253,9 +253,10 @@ THEMES = [
          desc="綿と蒸気機関から鉄道、電気、自動車へ。工業の時代の始まりと労働問題",
          related=["country/uk", "country/france", "country/germany", "country/usa", "country/japan",
                   "country/india", "civ/tudor-stuart", "civ/scotland", "country/belgium"]),
-    dict(id="cuban-missile-crisis", icon="🚀", title="キューバ危機", era="1962",
-         desc="ソ連がキューバに核ミサイルを運び込み、米ソが核戦争の寸前まで向き合った13日間",
-         related=["country/usa", "country/russia", "country/turkey", "country/italy", "country/japan"]),
+    dict(id="cuban-missile-crisis", icon="🇨🇺", title="キューバ革命とキューバ危機", era="1953〜1962",
+         desc="カストロとゲバラの革命から、米ソが核戦争の寸前まで向き合った13日間、そして今のキューバまで",
+         related=["country/usa", "country/russia", "country/turkey", "country/italy", "country/japan",
+                  "country/argentina", "country/bolivia", "country/venezuela"]),
     dict(id="american-revolution", icon="🦅", title="アメリカ独立戦争", era="1775〜1783",
          desc="「代表なくして課税なし」から独立宣言、ヨークタウンの勝利、合衆国憲法まで",
          related=["country/usa", "country/uk", "country/france", "country/canada", "country/spain", "country/germany"]),
@@ -269,6 +270,9 @@ THEMES = [
     dict(id="basque", icon="🏔️", title="バスク独立運動", era="1959〜2018",
          desc="ヨーロッパ最古の言葉を守る人びと。ゲルニカ爆撃、ETAのテロ、そして武装闘争の終わり",
          related=["country/spain", "country/france", "civ/spanish-empire"]),
+    dict(id="katyn", icon="🌲", title="カチンの森虐殺事件", era="1940",
+         desc="ソ連が約2万2000人のポーランド人将校や知識人を銃殺した事件と、50年続いたうそ",
+         related=["country/poland", "country/russia", "country/ukraine", "country/belarus", "country/germany"]),
 ]
 
 AREA_META = {
