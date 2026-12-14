@@ -177,7 +177,10 @@ THEMES = [
                   "civ/spanish-empire", "civ/england-medieval"]),    dict(id="cossacks", icon="🐎", title="コサック", era="15世紀〜現在",
          desc="草原の自由な騎馬の戦士。ウクライナのヘトマン国家、シベリア征服、帝国の兵士、革命と弾圧",
          related=["country/ukraine", "country/russia", "country/poland", "country/kazakhstan",
-                  "civ/muscovy", "civ/kievan-rus", "civ/ottoman"]),
+                  "civ/muscovy", "civ/kievan-rus", "civ/ottoman"]),    dict(id="industrial-revolution", icon="🏭", title="産業革命", era="18世紀後半〜20世紀初め",
+         desc="綿と蒸気機関から鉄道、電気、自動車へ。工業の時代の始まりと労働問題",
+         related=["country/uk", "country/france", "country/germany", "country/usa", "country/japan",
+                  "country/india", "civ/tudor-stuart", "civ/scotland"]),
 ]
 
 AREA_META = {
