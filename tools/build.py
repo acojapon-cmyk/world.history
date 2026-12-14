@@ -151,7 +151,10 @@ THEMES = [
                   "country/north-korea", "country/uk", "country/india", "country/russia"]),    dict(id="native-americans", icon="🪶", title="ネイティブ・アメリカン（アメリカ先住民）", era="先史時代〜現在",
          desc="「アメリカインディアン」と呼ばれてきた北米先住民。多様な文化、強制移住と抵抗、そして今",
          related=["country/usa", "country/mexico", "civ/aztec", "civ/maya", "civ/spanish-empire",
-                  "country/uk", "country/france"]),
+                  "country/uk", "country/france"]),    dict(id="balkans", icon="🏔️", title="バルカン半島", era="古代〜現在",
+         desc="「ヨーロッパの火薬庫」。ビザンツとオスマン、民族の独立、ユーゴスラビアの成立と解体",
+         related=["civ/greece", "civ/rome", "civ/ottoman", "civ/great-moravia", "civ/kievan-rus",
+                  "country/greece", "country/turkey", "country/russia", "country/italy"]),
 ]
 
 AREA_META = {
