@@ -124,6 +124,12 @@ THEMES = [
                   "civ/ottoman", "civ/spanish-empire", "country/israel", "country/usa",
                   "country/brazil", "country/peru", "country/china", "country/india",
                   "country/japan", "country/uk", "country/south-africa"]),
+    dict(id="soviet-union", icon="🚩", title="ソビエト連邦", era="1917〜1991",
+         desc="ロシア革命から解体まで。世界初の社会主義国家と冷戦の時代",
+         related=["civ/muscovy", "civ/kievan-rus", "country/russia", "country/ukraine",
+                  "country/kazakhstan", "country/poland", "country/czechia", "country/germany",
+                  "country/usa", "country/china", "country/mongolia", "country/north-korea",
+                  "country/japan"]),
 ]
 
 AREA_META = {
