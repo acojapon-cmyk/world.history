@@ -155,7 +155,11 @@ THEMES = [
                   "country/uk", "country/france"]),    dict(id="balkans", icon="🏔️", title="バルカン半島", era="古代〜現在",
          desc="「ヨーロッパの火薬庫」。ビザンツとオスマン、民族の独立、ユーゴスラビアの成立と解体",
          related=["civ/greece", "civ/hellenistic", "civ/rome", "civ/ottoman", "civ/great-moravia", "civ/kievan-rus",
-                  "country/greece", "country/turkey", "country/russia", "country/italy"]),
+                  "country/greece", "country/turkey", "country/russia", "country/italy"]),    dict(id="caribbean", icon="🏝️", title="カリブ海地域", era="先住民の時代〜現在",
+         desc="コロンブスの到着、砂糖と奴隷制、海賊、ハイチ革命、キューバ革命。世界史が詰まった島々",
+         related=["civ/spanish-empire", "civ/aztec", "civ/maya", "country/spain", "country/uk",
+                  "country/france", "country/usa", "country/mexico", "country/india",
+                  "country/ethiopia"]),
 ]
 
 AREA_META = {
