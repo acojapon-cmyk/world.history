@@ -174,7 +174,10 @@ THEMES = [
          desc="ルターの95か条からユグノー戦争、三十年戦争まで。カトリックとプロテスタントの分裂",
          related=["country/germany", "country/france", "country/uk", "country/spain", "country/czechia",
                   "country/italy", "country/usa", "civ/tudor-stuart", "civ/scotland",
-                  "civ/spanish-empire", "civ/england-medieval"]),
+                  "civ/spanish-empire", "civ/england-medieval"]),    dict(id="cossacks", icon="🐎", title="コサック", era="15世紀〜現在",
+         desc="草原の自由な騎馬の戦士。ウクライナのヘトマン国家、シベリア征服、帝国の兵士、革命と弾圧",
+         related=["country/ukraine", "country/russia", "country/poland", "country/kazakhstan",
+                  "civ/muscovy", "civ/kievan-rus", "civ/ottoman"]),
 ]
 
 AREA_META = {
