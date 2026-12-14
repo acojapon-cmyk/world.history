@@ -11,6 +11,8 @@
 .area-west-asia { --accent: #b5651d; }
 .area-africa { --accent: #9c6a0e; }
 .area-europe { --accent: #3d6b9e; }
+.area-west-europe { --accent: #3d6b9e; }
+.area-east-europe { --accent: #6a4c93; }
 .area-south-asia { --accent: #b3446c; }
 .area-east-asia { --accent: #a33a2c; }
 .area-central-eurasia { --accent: #6b7f3a; }

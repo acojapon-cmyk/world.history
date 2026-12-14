@@ -102,6 +102,15 @@ COUNTRY_META = {
     "チェコ": ("czechia", 50.075, 14.438),
     "ロシア": ("russia", 55.756, 37.617),
     "ウクライナ": ("ukraine", 50.450, 30.523),
+    "ハンガリー": ("hungary", 47.498, 19.040),
+    "スロバキア": ("slovakia", 48.149, 17.107),
+    "ルーマニア": ("romania", 44.426, 26.102),
+    "ブルガリア": ("bulgaria", 42.698, 23.322),
+    "セルビア": ("serbia", 44.787, 20.457),
+    "アルバニア": ("albania", 41.328, 19.819),
+    "スロベニア": ("slovenia", 46.056, 14.506),
+    "クロアチア": ("croatia", 45.815, 15.982),
+    "ジョージア": ("georgia", 41.716, 44.783),
     "インド": ("india", 28.614, 77.209),
     "パキスタン": ("pakistan", 33.684, 73.048),
     "中国": ("china", 39.904, 116.407),
@@ -146,7 +155,7 @@ THEMES = [
     dict(id="soviet-union", icon="🚩", title="ソビエト連邦", era="1917〜1991",
          desc="ロシア革命から解体まで。世界初の社会主義国家と冷戦の時代",
          related=["civ/muscovy", "civ/kievan-rus", "country/russia", "country/ukraine",
-                  "country/kazakhstan", "country/uzbekistan", "country/kyrgyzstan", "country/tajikistan", "country/turkmenistan", "country/poland", "country/czechia", "country/germany",
+                  "country/georgia", "country/kazakhstan", "country/uzbekistan", "country/kyrgyzstan", "country/tajikistan", "country/turkmenistan", "country/poland", "country/czechia", "country/germany",
                   "country/usa", "country/china", "country/mongolia", "country/north-korea",
                   "country/japan"]),
     dict(id="ww1", icon="⚔️", title="第一次世界大戦", era="1914〜1918",
@@ -168,7 +177,9 @@ THEMES = [
                   "country/uk", "country/france"]),    dict(id="balkans", icon="🏔️", title="バルカン半島", era="古代〜現在",
          desc="「ヨーロッパの火薬庫」。ビザンツとオスマン、民族の独立、ユーゴスラビアの成立と解体",
          related=["civ/greece", "civ/hellenistic", "civ/rome", "civ/ottoman", "civ/great-moravia", "civ/kievan-rus",
-                  "country/greece", "country/turkey", "country/russia", "country/italy"]),    dict(id="caribbean", icon="🏝️", title="カリブ海地域", era="先住民の時代〜現在",
+                  "country/greece", "country/turkey", "country/russia", "country/italy",
+                  "country/serbia", "country/croatia", "country/slovenia", "country/albania",
+                  "country/bulgaria", "country/romania", "country/hungary"]),    dict(id="caribbean", icon="🏝️", title="カリブ海地域", era="先住民の時代〜現在",
          desc="コロンブスの到着、砂糖と奴隷制、海賊、ハイチ革命、キューバ革命。世界史が詰まった島々",
          related=["civ/spanish-empire", "civ/aztec", "civ/maya", "country/spain", "country/uk",
                   "country/france", "country/usa", "country/mexico", "country/india",
@@ -201,6 +212,8 @@ AREA_META = {
     "アフリカ": ("africa", "🐪"),
     "ヨーロッパ・地中海": ("europe", "🏛️"),
     "ヨーロッパ": ("europe", "🏰"),
+    "西ヨーロッパ": ("west-europe", "🏰"),
+    "東ヨーロッパ": ("east-europe", "⛪"),
     "南アジア": ("south-asia", "🪷"),
     "東アジア": ("east-asia", "🐉"),
     "中央ユーラシア": ("central-eurasia", "🐎"),
@@ -480,7 +493,14 @@ def build_chronology(civs, countries):
     for a in list(dict.fromkeys([r["area"] for r in civs] + [r["area"] for r in countries])):
         aid = AREA_META[a][0]
         if aid not in [x[0] for x in areas]:
-            areas.append((aid, AREA_META[a][1], "ヨーロッパ" if aid == "europe" else a))
+            areas.append((aid, AREA_META[a][1], "ヨーロッパ（古代〜近世）" if aid == "europe" else a))
+    # 西・東ヨーロッパ（近現代）は「ヨーロッパ（古代〜近世）」のすぐ後ろに並べる
+    order = [x[0] for x in areas]
+    if "europe" in order:
+        eu = [x for x in areas if x[0] in ("west-europe", "east-europe")]
+        rest = [x for x in areas if x[0] not in ("west-europe", "east-europe")]
+        i = [x[0] for x in rest].index("europe") + 1
+        areas = rest[:i] + eu + rest[i:]
     if THEMES:
         areas.append(("theme", "🧭", "テーマ"))
     chips = "\n".join(f'      <button type="button" data-area="{aid}">{icon} {e(n)}</button>'
