@@ -38,6 +38,7 @@ CIV_META = {
     "カルタゴ": ("carthage", "カルタゴ", 36.853, 10.323),
     "アクスム": ("aksum", "アクスム", 14.131, 38.719),
     "ギリシア": ("greece", "アテネ", 37.972, 23.726),
+    "アレクサンドロス大王とヘレニズム世界": ("hellenistic", "ペラ（マケドニアの都）", 40.756, 22.524),
     "ローマ": ("rome", "ローマ", 41.893, 12.483),
     "ケルト": ("celts", "ハルシュタット", 47.562, 13.649),
     "ブリテン（鉄器時代・ローマ期）": ("britain", "ロンディニウム（ロンドン）", 51.513, -0.089),
@@ -153,8 +154,12 @@ THEMES = [
          related=["country/usa", "country/mexico", "civ/aztec", "civ/maya", "civ/spanish-empire",
                   "country/uk", "country/france"]),    dict(id="balkans", icon="🏔️", title="バルカン半島", era="古代〜現在",
          desc="「ヨーロッパの火薬庫」。ビザンツとオスマン、民族の独立、ユーゴスラビアの成立と解体",
-         related=["civ/greece", "civ/rome", "civ/ottoman", "civ/great-moravia", "civ/kievan-rus",
-                  "country/greece", "country/turkey", "country/russia", "country/italy"]),
+         related=["civ/greece", "civ/hellenistic", "civ/rome", "civ/ottoman", "civ/great-moravia", "civ/kievan-rus",
+                  "country/greece", "country/turkey", "country/russia", "country/italy"]),    dict(id="caribbean", icon="🏝️", title="カリブ海地域", era="先住民の時代〜現在",
+         desc="コロンブスの到着、砂糖と奴隷制、海賊、ハイチ革命、キューバ革命。世界史が詰まった島々",
+         related=["civ/spanish-empire", "civ/aztec", "civ/maya", "country/spain", "country/uk",
+                  "country/france", "country/usa", "country/mexico", "country/india",
+                  "country/ethiopia"]),
 ]
 
 AREA_META = {
