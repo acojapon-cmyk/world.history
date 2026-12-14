@@ -222,6 +222,9 @@ THEMES = [
          desc="綿と蒸気機関から鉄道、電気、自動車へ。工業の時代の始まりと労働問題",
          related=["country/uk", "country/france", "country/germany", "country/usa", "country/japan",
                   "country/india", "civ/tudor-stuart", "civ/scotland"]),
+    dict(id="cuban-missile-crisis", icon="🚀", title="キューバ危機", era="1962",
+         desc="ソ連がキューバに核ミサイルを運び込み、米ソが核戦争の寸前まで向き合った13日間",
+         related=["country/usa", "country/russia", "country/turkey", "country/italy", "country/japan"]),
 ]
 
 AREA_META = {
