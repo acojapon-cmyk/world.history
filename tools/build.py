@@ -159,7 +159,18 @@ THEMES = [
          desc="コロンブスの到着、砂糖と奴隷制、海賊、ハイチ革命、キューバ革命。世界史が詰まった島々",
          related=["civ/spanish-empire", "civ/aztec", "civ/maya", "country/spain", "country/uk",
                   "country/france", "country/usa", "country/mexico", "country/india",
-                  "country/ethiopia"]),
+                  "country/ethiopia"]),    dict(id="korean-war", icon="🪖", title="朝鮮戦争", era="1950〜1953",
+         desc="38度線を越えた北の攻撃から休戦まで。今も続く南北分断の始まり",
+         related=["country/south-korea", "country/north-korea", "country/china", "country/usa",
+                  "country/japan", "country/russia"]),
+    dict(id="vietnam-war", icon="🚁", title="ベトナム戦争", era="1955〜1975",
+         desc="独立戦争からアメリカの介入、反戦運動、サイゴン陥落と統一まで",
+         related=["country/usa", "country/france", "country/china", "country/south-korea",
+                  "country/japan", "country/russia"]),
+    dict(id="afghan-war", icon="⛰️", title="アフガン戦争", era="1979〜2021",
+         desc="ソ連の侵攻、タリバンの台頭、9・11とアメリカの20年戦争。中村哲の用水路",
+         related=["country/pakistan", "country/iran", "country/russia", "country/usa",
+                  "country/uk", "country/saudi-arabia", "country/japan", "civ/mughal"]),
 ]
 
 AREA_META = {
