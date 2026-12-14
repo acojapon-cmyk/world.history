@@ -264,3 +264,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
   font-size: .95rem; color: var(--accent); margin: 1.1rem 0 .4rem;
   padding-bottom: .2rem; border-bottom: 2px solid var(--line);
 }
+
+/* トップへの戻りリンク */
+.crumbs { display: flex; gap: .4rem; flex-wrap: wrap; }
+.home-link a {
+  display: inline-block; background: rgba(255,255,255,.18); color: #fff8ec;
+  padding: .15rem .7rem; border-radius: 999px; opacity: 1; font-size: .8rem;
+}
+.section-tabs a { font-size: .8rem; }

@@ -192,7 +192,7 @@ def page_head(title, prefix, desc):
 
 
 def section_tabs(current):
-    tabs = [("ancient.html", "ancient", "🏛️ 古代〜近世"), ("modern.html", "modern", "🌐 近現代"),
+    tabs = [("index.html", "home", "🏠 トップ"), ("ancient.html", "ancient", "🏛️ 古代〜近世"), ("modern.html", "modern", "🌐 近現代"),
             ("chronology.html", "chronology", "📅 年表")]
     return "\n".join(
         f'      <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>'
@@ -310,7 +310,7 @@ def build_list(rows, mode):
              else "いつ／どこ／誰／主な出来事／宗教／どことつながったか／前の時代")
     return page_head(f"{title}｜世界史を知ろう", "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
   <header class="site-header small">
-    <p class="home-link"><a href="index.html">世界史を知ろう</a></p>
+    <p class="home-link"><a href="index.html">🏠 世界史を知ろう トップへ</a></p>
     <h1>{title}</h1>
   </header>
 
@@ -439,7 +439,7 @@ def build_chronology(civs, countries):
     </section>""")
     return page_head("世界史年表｜世界史を知ろう", "", "世界の文明・国の始まりと主な出来事の年表") + f"""<body class="home list-chronology">
   <header class="site-header small">
-    <p class="home-link"><a href="index.html">世界史を知ろう</a></p>
+    <p class="home-link"><a href="index.html">🏠 世界史を知ろう トップへ</a></p>
     <h1>世界史年表</h1>
   </header>
 
@@ -482,7 +482,7 @@ def build_civ(r):
     return page_head(f"{r['name']}｜世界史を知ろう", "../",
                      f"{r['name']}（{r['era']}）の概要") + f"""<body class="civ area-{aid}">
   <header class="civ-header">
-    <a class="back" href="../ancient.html#{aid}">← 一覧へ</a>
+    <nav class="crumbs"><a class="back" href="../index.html">🏠 トップ</a><a class="back" href="../ancient.html#{aid}">← 一覧へ</a></nav>
     <p class="civ-area">{icon} {e(r['area'])}</p>
     <h1>{e(r['name'])}</h1>
     <p class="civ-era">{e(r['era'])}</p>
@@ -546,7 +546,7 @@ def build_country(r, civ_by_id):
     return page_head(f"{r['name']}｜近現代｜世界史を知ろう", "../",
                      f"{r['name']}の近現代史（{r['era']}〜）") + f"""<body class="civ country area-{aid}">
   <header class="civ-header">
-    <a class="back" href="../modern.html#{aid}">← 近現代の一覧へ</a>
+    <nav class="crumbs"><a class="back" href="../index.html">🏠 トップ</a><a class="back" href="../modern.html#{aid}">← 近現代の一覧へ</a></nav>
     <p class="civ-area">{icon} {e(r['area'])}・近現代</p>
     <h1>{e(r['name'])}</h1>
     <p class="civ-era">{e(r['era'])}〜現在</p>
