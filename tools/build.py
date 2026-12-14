@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """エクセル（data/ancient_reference.xlsx）からサイトを組み立てるスクリプト。
 
-- index.html（メインページ）は毎回つくり直します。
-- civ/<id>.html（文明ページ）は「まだ無いときだけ」ひな形をつくります。
+シート1「古代史一覧」     → ancient.html（古代〜近世・文明/王国別）と civ/<id>.html
+シート2「近現代（国別）」 → modern.html（近現代・国別）と country/<id>.html
+両方＋各ページの年表        → chronology.html（世界史年表）
+
+- index.html（トップ）、ancient.html、modern.html は毎回つくり直します。
+- civ/ と country/ の個別ページは「まだ無いときだけ」ひな形をつくります。
   すでにあるページは手で肉付けしている前提なので上書きしません。
+  ただし、古代の文明ページ末尾の「その後の国」リンク欄だけは毎回更新します。
 
 使い方:  pip install openpyxl && python3 tools/build.py
 """
 import html
 import json
+import re
 from pathlib import Path
 
 import openpyxl
@@ -60,10 +66,46 @@ CIV_META = {
     "ナスカ": ("nazca", "ナスカ", -14.739, -75.130),
 }
 
+# 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
+COUNTRY_META = {
+    "トルコ共和国": ("turkey", 39.933, 32.860),
+    "イラン": ("iran", 35.689, 51.389),
+    "イラク": ("iraq", 33.315, 44.366),
+    "サウジアラビア": ("saudi-arabia", 24.713, 46.675),
+    "イスラエル": ("israel", 31.778, 35.235),
+    "エチオピア": ("ethiopia", 9.030, 38.740),
+    "エジプト": ("egypt", 30.044, 31.236),
+    "南アフリカ": ("south-africa", -25.747, 28.188),
+    "イギリス": ("uk", 51.507, -0.128),
+    "フランス": ("france", 48.857, 2.352),
+    "スペイン": ("spain", 40.417, -3.704),
+    "ポルトガル": ("portugal", 38.722, -9.139),
+    "イタリア": ("italy", 41.893, 12.483),
+    "ギリシャ": ("greece", 37.984, 23.728),
+    "ドイツ": ("germany", 52.520, 13.405),
+    "ポーランド": ("poland", 52.230, 21.012),
+    "チェコ": ("czechia", 50.075, 14.438),
+    "ロシア": ("russia", 55.756, 37.617),
+    "ウクライナ": ("ukraine", 50.450, 30.523),
+    "インド": ("india", 28.614, 77.209),
+    "パキスタン": ("pakistan", 33.684, 73.048),
+    "中国": ("china", 39.904, 116.407),
+    "日本": ("japan", 35.681, 139.767),
+    "韓国": ("south-korea", 37.567, 126.978),
+    "北朝鮮": ("north-korea", 39.019, 125.738),
+    "モンゴル": ("mongolia", 47.886, 106.906),
+    "カザフスタン": ("kazakhstan", 51.169, 71.449),
+    "アメリカ合衆国": ("usa", 38.907, -77.037),
+    "メキシコ": ("mexico", 19.433, -99.133),
+    "ペルー": ("peru", -12.046, -77.043),
+    "ブラジル": ("brazil", -15.794, -47.882),
+}
+
 AREA_META = {
     "西アジア": ("west-asia", "🏺"),
     "アフリカ": ("africa", "🐪"),
     "ヨーロッパ・地中海": ("europe", "🏛️"),
+    "ヨーロッパ": ("europe", "🏰"),
     "南アジア": ("south-asia", "🪷"),
     "東アジア": ("east-asia", "🐉"),
     "中央ユーラシア": ("central-eurasia", "🐎"),
@@ -73,10 +115,11 @@ AREA_META = {
 e = html.escape
 
 
-def load_rows():
-    ws = openpyxl.load_workbook(XLSX, data_only=True).worksheets[0]
+# ---------------------------------------------------------------- data
+
+def load_civs(wb):
     rows = []
-    for r in ws.iter_rows(min_row=2, values_only=True):
+    for r in wb.worksheets[0].iter_rows(min_row=2, values_only=True):
         if not r or not r[0]:
             continue
         area, name, era, place, people, legacy, links, start = r[:8]
@@ -87,9 +130,21 @@ def load_rows():
     return rows
 
 
-def year_label(y):
-    return f"前{-y}年" if y < 0 else f"{y}年"
+def load_countries(wb):
+    rows = []
+    for r in wb["近現代（国別）"].iter_rows(min_row=2, values_only=True):
+        if not r or not r[0]:
+            continue
+        area, name, era, capital, people, events, links, start, prev = r[:9]
+        cid, lat, lon = COUNTRY_META[name]
+        rows.append(dict(area=area, name=name, era=era, place=capital, people=people,
+                         legacy=events, links=links, start=int(start), id=cid,
+                         city=capital, lat=lat, lon=lon,
+                         prev=[p.strip() for p in (prev or "").split(",") if p.strip()]))
+    return rows
 
+
+# ---------------------------------------------------------------- pieces
 
 def page_head(title, prefix, desc):
     return f"""<!DOCTYPE html>
@@ -105,12 +160,79 @@ def page_head(title, prefix, desc):
 """
 
 
-def build_index(rows):
+def section_tabs(current):
+    tabs = [("ancient.html", "ancient", "🏛️ 古代〜近世"), ("modern.html", "modern", "🌐 近現代"),
+            ("chronology.html", "chronology", "📅 年表")]
+    return "\n".join(
+        f'      <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>'
+        for h, k, t in tabs)
+
+
+def map_block(r):
+    d = 6
+    bbox = f"{r['lon']-d},{r['lat']-d*0.7},{r['lon']+d},{r['lat']+d*0.7}"
+    osm = (f"https://www.openstreetmap.org/export/embed.html?bbox={bbox}"
+           f"&layer=mapnik&marker={r['lat']},{r['lon']}")
+    big = f"https://www.openstreetmap.org/?mlat={r['lat']}&mlon={r['lon']}#map=6/{r['lat']}/{r['lon']}"
+    return f"""      <div class="map">
+        <iframe src="{osm}" loading="lazy" title="{e(r['name'])}の中心地の地図"></iframe>
+      </div>
+      <p class="map-link"><a href="{big}" target="_blank" rel="noopener">大きな地図で見る</a></p>"""
+
+
+def li_list(text):
+    return "".join(f"<li>{e(p.strip())}</li>" for p in text.split("、"))
+
+
+# ---------------------------------------------------------------- list pages
+
+def build_home(civs, countries):
+    return page_head("世界史を知ろう", "", "文明・王国と国の歴史をエリア別・年代順に参照できるサイト") + f"""<body class="home">
+  <header class="site-header">
+    <h1>世界史を知ろう</h1>
+    <p class="lead">文明・王国と国の歴史を、エリア別と年代順でたどる参照サイト</p>
+  </header>
+
+  <main class="gates">
+    <a class="gate gate-ancient" href="ancient.html">
+      <span class="gate-icon">🏛️</span>
+      <span class="gate-title">古代〜近世</span>
+      <span class="gate-sub">文明・王国別</span>
+      <span class="gate-desc">シュメールやエジプトから、オスマン帝国やスペイン帝国まで。{len(civs)}の文明・王国</span>
+    </a>
+    <a class="gate gate-modern" href="modern.html">
+      <span class="gate-icon">🌐</span>
+      <span class="gate-title">近現代</span>
+      <span class="gate-sub">国別</span>
+      <span class="gate-desc">いまの国ができてから現在まで。{len(countries)}か国</span>
+    </a>
+    <a class="gate gate-chrono" href="chronology.html">
+      <span class="gate-icon">📅</span>
+      <span class="gate-title">世界史年表</span>
+      <span class="gate-sub">全エリアを年代順に</span>
+      <span class="gate-desc">文明・国の始まりと主な出来事を、一本の年表でたどる</span>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <p>年代はおおよその目安です（諸説あり）。</p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def build_list(rows, mode):
+    ancient = mode == "ancient"
+    sub = "civ" if ancient else "country"
+    title = "古代〜近世（文明・王国別）" if ancient else "近現代（国別）"
+    placeholder = "文明・人物・キーワードで検索" if ancient else "国・人物・出来事で検索"
+    pin, legacy_icon = ("📍", "") if ancient else ("🏙️ 首都：", "📌 ")
+
     areas = []
     for r in rows:
         if r["area"] not in areas:
             areas.append(r["area"])
-
     nav = "\n".join(
         f'      <a href="#{AREA_META[a][0]}">{AREA_META[a][1]} {e(a)}</a>' for a in areas)
 
@@ -120,13 +242,13 @@ def build_index(rows):
         cards = []
         for r in [x for x in rows if x["area"] == a]:
             cards.append(f"""        <li class="card" data-start="{r['start']}" data-area="{aid}">
-          <a href="civ/{r['id']}.html">
+          <a href="{sub}/{r['id']}.html">
             <span class="card-area">{icon} {e(a)}</span>
             <span class="card-name">{e(r['name'])}</span>
             <span class="card-era">{e(r['era'])}</span>
-            <span class="card-place">📍 {e(r['place'])}</span>
+            <span class="card-place">{pin} {e(r['place'])}</span>
             <span class="card-people">👑 {e(r['people'])}</span>
-            <span class="card-legacy">{e(r['legacy'])}</span>
+            <span class="card-legacy">{legacy_icon}{e(r['legacy'])}</span>
           </a>
         </li>""")
         sections.append(f"""    <section class="area area-{aid}" id="{aid}">
@@ -136,15 +258,20 @@ def build_index(rows):
       </ul>
     </section>""")
 
-    return page_head("世界史を知ろう｜文明・王国の歴史", "",
-                     "古代から近世までの文明と王国をエリア別・年代順に参照できるサイト") + f"""<body class="home">
-  <header class="site-header">
-    <h1>世界史を知ろう</h1>
-    <p class="lead">古代から近世までの文明・王国を、エリア別と年代順でたどる参照サイト</p>
+    howto = ("いつ／どこ／誰／何を残したか／宗教／どことつながったか" if ancient
+             else "いつ／どこ／誰／主な出来事／宗教／どことつながったか／前の時代")
+    return page_head(f"{title}｜世界史を知ろう", "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
+  <header class="site-header small">
+    <p class="home-link"><a href="index.html">世界史を知ろう</a></p>
+    <h1>{title}</h1>
   </header>
 
+  <nav class="section-tabs" aria-label="時代">
+{section_tabs(mode)}
+  </nav>
+
   <div class="toolbar">
-    <input id="search" type="search" placeholder="文明・人物・キーワードで検索" aria-label="検索">
+    <input id="search" type="search" placeholder="{placeholder}" aria-label="検索">
     <div class="view-switch" role="tablist">
       <button id="view-area" class="active" type="button">エリア別</button>
       <button id="view-time" type="button">年代順</button>
@@ -166,7 +293,7 @@ def build_index(rows):
   <p id="no-hit" hidden>見つかりませんでした。</p>
 
   <footer class="site-footer">
-    <p>各ページの見かた：いつ／どこ／誰／何を残したか／宗教／どことつながったか</p>
+    <p>各ページの見かた：{howto}</p>
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
   <script src="assets/main.js"></script>
@@ -175,19 +302,127 @@ def build_index(rows):
 """
 
 
+# ---------------------------------------------------------------- chronology
+
+PERIODS = [(-10**6, -3001, "紀元前3001年より前"), (-3000, -2001, "紀元前3000〜前2001年"),
+           (-2000, -1001, "紀元前2000〜前1001年"), (-1000, -1, "紀元前1000〜前1年"),
+           (1, 500, "1〜500年"), (501, 1000, "501〜1000年"), (1001, 1500, "1001〜1500年"),
+           (1501, 1800, "1501〜1800年"), (1801, 1900, "1801〜1900年"),
+           (1901, 1945, "1901〜1945年"), (1946, 10**6, "1946年〜現在")]
+
+STEP_RE = re.compile(r"<li><span>(.*?)</span>(.*?)</li>")
+YEAR_RE = re.compile(r"(前)?\s*(\d+)")
+
+
+def parse_year(label):
+    m = YEAR_RE.search(label)
+    if not m:
+        return None
+    y = int(m.group(2))
+    return -y if m.group(1) else y
+
+
+def year_text(y):
+    return f"前{-y}年" if y < 0 else f"{y}年"
+
+
+def chrono_entries(civs, countries):
+    """一覧の「始まり」と、肉付けしたページの年表（.steps）から出来事を集める。"""
+    out = []
+    for kind, rows, sub in (("civ", civs, "civ"), ("country", countries, "country")):
+        for r in rows:
+            aid, icon = AREA_META[r["area"]]
+            href = f"{sub}/{r['id']}.html"
+            page = (ROOT / sub / f"{r['id']}.html")
+            steps = STEP_RE.findall(page.read_text(encoding="utf-8")) if page.exists() else []
+            if steps:
+                for lab, text in steps:
+                    y = parse_year(lab)
+                    if y is not None:
+                        out.append(dict(y=y, label=lab, area=r["area"], aid=aid, icon=icon,
+                                        name=r["name"], href=href, text=re.sub("<.*?>", "", text),
+                                        major=False))
+            else:
+                lab = r["era"].split("〜")[0].split("／")[0] if kind == "civ" else r["era"].split("／")[0]
+                text = (f"{r['name']}がおこる" if kind == "civ" else f"{r['name']}：{r['era'].split('／')[0]}")
+                out.append(dict(y=r["start"], label=lab if kind == "civ" else year_text(r["start"]),
+                                area=r["area"], aid=aid, icon=icon, name=r["name"], href=href,
+                                text=text, major=True))
+    out.sort(key=lambda x: (x["y"], x["name"]))
+    return out
+
+
+def build_chronology(civs, countries):
+    entries = chrono_entries(civs, countries)
+    areas = []
+    for a in list(dict.fromkeys([r["area"] for r in civs] + [r["area"] for r in countries])):
+        aid = AREA_META[a][0]
+        if aid not in [x[0] for x in areas]:
+            areas.append((aid, AREA_META[a][1], "ヨーロッパ" if aid == "europe" else a))
+    chips = "\n".join(f'      <button type="button" data-area="{aid}">{icon} {e(n)}</button>'
+                      for aid, icon, n in areas)
+    blocks = []
+    for lo, hi, title in PERIODS:
+        items = [x for x in entries if lo <= x["y"] <= hi]
+        if not items:
+            continue
+        lis = "\n".join(f"""        <li class="ev area-{x['aid']}{' major' if x['major'] else ''}" data-area="{x['aid']}">
+          <span class="ev-year">{e(x['label'])}</span>
+          <a class="ev-name" href="{x['href']}">{x['icon']} {e(x['name'])}</a>
+          <span class="ev-text">{e(x['text'])}</span>
+        </li>""" for x in items)
+        blocks.append(f"""    <section class="period">
+      <h2>{title}</h2>
+      <ol class="chrono">
+{lis}
+      </ol>
+    </section>""")
+    return page_head("世界史年表｜世界史を知ろう", "", "世界の文明・国の始まりと主な出来事の年表") + f"""<body class="home list-chronology">
+  <header class="site-header small">
+    <p class="home-link"><a href="index.html">世界史を知ろう</a></p>
+    <h1>世界史年表</h1>
+  </header>
+
+  <nav class="section-tabs" aria-label="時代">
+{section_tabs("chronology")}
+  </nav>
+
+  <nav class="area-filter" aria-label="エリアで絞り込み">
+      <button type="button" data-area="" class="active">すべて</button>
+{chips}
+  </nav>
+
+  <main class="chrono-body">
+{chr(10).join(blocks)}
+  </main>
+
+  <footer class="site-footer">
+    <p>各文明・国の「始まり」と、くわしく書いたページの年表から自動でまとめています。</p>
+    <p>年代はおおよその目安です（諸説あり）。</p>
+  </footer>
+  <script>
+  document.querySelectorAll('.area-filter button').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      document.querySelectorAll('.area-filter button').forEach(function (x) {{ x.classList.toggle('active', x === b); }});
+      var a = b.dataset.area;
+      document.querySelectorAll('.ev').forEach(function (li) {{ li.hidden = !!a && li.dataset.area !== a; }});
+      document.querySelectorAll('.period').forEach(function (s) {{ s.hidden = !s.querySelector('.ev:not([hidden])'); }});
+    }});
+  }});
+  </script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- detail pages
+
 def build_civ(r):
-    d = 6
-    bbox = f"{r['lon']-d},{r['lat']-d*0.7},{r['lon']+d},{r['lat']+d*0.7}"
-    osm = (f"https://www.openstreetmap.org/export/embed.html?bbox={bbox}"
-           f"&layer=mapnik&marker={r['lat']},{r['lon']}")
-    big = f"https://www.openstreetmap.org/?mlat={r['lat']}&mlon={r['lon']}#map=6/{r['lat']}/{r['lon']}"
     aid, icon = AREA_META[r["area"]]
-    people = "".join(f"<li>{e(p.strip())}</li>" for p in r["people"].split("、"))
-    legacy = "".join(f"<li>{e(p.strip())}</li>" for p in r["legacy"].split("、"))
     return page_head(f"{r['name']}｜世界史を知ろう", "../",
                      f"{r['name']}（{r['era']}）の概要") + f"""<body class="civ area-{aid}">
   <header class="civ-header">
-    <a class="back" href="../index.html#{aid}">← 一覧へ</a>
+    <a class="back" href="../ancient.html#{aid}">← 一覧へ</a>
     <p class="civ-area">{icon} {e(r['area'])}</p>
     <h1>{e(r['name'])}</h1>
     <p class="civ-era">{e(r['era'])}</p>
@@ -204,21 +439,18 @@ def build_civ(r):
     <section class="facet">
       <h2>🗺️ どこ</h2>
       <p>中心地：<strong>{e(r['place'])}</strong>（地図の印：{e(r['city'])}）</p>
-      <div class="map">
-        <iframe src="{osm}" loading="lazy" title="{e(r['name'])}の中心地の地図"></iframe>
-      </div>
-      <p class="map-link"><a href="{big}" target="_blank" rel="noopener">大きな地図で見る</a></p>
+{map_block(r)}
     </section>
 
     <section class="facet">
       <h2>👑 誰</h2>
-      <ul>{people}</ul>
+      <ul>{li_list(r['people'])}</ul>
       <p class="todo">人物ごとの説明を追記予定</p>
     </section>
 
     <section class="facet">
       <h2>📜 何を残したか</h2>
-      <ul>{legacy}</ul>
+      <ul>{li_list(r['legacy'])}</ul>
       <p class="todo">文字・法・建築・技術などの詳細を追記予定</p>
     </section>
 
@@ -242,18 +474,130 @@ def build_civ(r):
 """
 
 
+def build_country(r, civ_by_id):
+    aid, icon = AREA_META[r["area"]]
+    prev = "".join(
+        f'<a href="../civ/{p}.html">{e(civ_by_id[p]["name"])}</a>' for p in r["prev"] if p in civ_by_id)
+    prev_block = (f"""    <nav class="series">
+      <p>⏪ 前の時代（古代〜近世）</p>
+      <div>{prev}</div>
+    </nav>
+""" if prev else "")
+    return page_head(f"{r['name']}｜近現代｜世界史を知ろう", "../",
+                     f"{r['name']}の近現代史（{r['era']}〜）") + f"""<body class="civ country area-{aid}">
+  <header class="civ-header">
+    <a class="back" href="../modern.html#{aid}">← 近現代の一覧へ</a>
+    <p class="civ-area">{icon} {e(r['area'])}・近現代</p>
+    <h1>{e(r['name'])}</h1>
+    <p class="civ-era">{e(r['era'])}〜現在</p>
+  </header>
+
+  <main class="civ-body">
+    <!-- このページは下書きです。各セクションを自由に書き足してください。 -->
+    <section class="facet">
+      <h2>🕰️ いつ</h2>
+      <p>始まり：<strong>{e(r['era'])}</strong></p>
+      <p class="todo">成立から現在までの流れ（年表）を追記予定</p>
+    </section>
+
+    <section class="facet">
+      <h2>🗺️ どこ</h2>
+      <p>首都：<strong>{e(r['place'])}</strong></p>
+{map_block(r)}
+    </section>
+
+    <section class="facet">
+      <h2>👑 誰</h2>
+      <ul>{li_list(r['people'])}</ul>
+      <p class="todo">人物ごとの説明を追記予定</p>
+    </section>
+
+    <section class="facet">
+      <h2>📰 主な出来事</h2>
+      <ul>{li_list(r['legacy'])}</ul>
+      <p class="todo">革命・戦争・独立・改革などの詳細を追記予定</p>
+    </section>
+
+    <section class="facet">
+      <h2>🛐 宗教</h2>
+      <p class="todo">主な宗教と、国家や社会との関係を追記予定</p>
+    </section>
+
+    <section class="facet">
+      <h2>🔗 どことつながったか</h2>
+      <p>{e(r['links'])}</p>
+      <p class="todo">同盟・戦争・経済・移民などのつながりを追記予定</p>
+    </section>
+
+{prev_block}  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">世界史を知ろう トップへ</a></p>
+  </footer>
+</body>
+</html>
+"""
+
+
+LATER_RE = re.compile(r"\n?    <!-- later:start -->.*?<!-- later:end -->\n", re.S)
+
+
+def update_later_links(path, links):
+    """古代の文明ページ末尾に「その後の国（近現代）」の欄を入れる／更新する。"""
+    s = path.read_text(encoding="utf-8")
+    s = LATER_RE.sub("\n", s)
+    if links:
+        block = f"""    <!-- later:start -->
+    <nav class="series later">
+      <p>⏩ その後の国（近現代）</p>
+      <div>{links}</div>
+    </nav>
+    <!-- later:end -->
+"""
+        s = s.replace("  </main>", block + "  </main>", 1)
+    path.write_text(s, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- main
+
 def main():
-    rows = load_rows()
-    (ROOT / "index.html").write_text(build_index(rows), encoding="utf-8")
+    wb = openpyxl.load_workbook(XLSX, data_only=True)
+    civs = load_civs(wb)
+    countries = load_countries(wb)
+    civ_by_id = {c["id"]: c for c in civs}
+
+    (ROOT / "index.html").write_text(build_home(civs, countries), encoding="utf-8")
+    (ROOT / "ancient.html").write_text(build_list(civs, "ancient"), encoding="utf-8")
+    (ROOT / "modern.html").write_text(build_list(countries, "modern"), encoding="utf-8")
     (ROOT / "data" / "civilizations.json").write_text(
-        json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(civs, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "data" / "countries.json").write_text(
+        json.dumps(countries, ensure_ascii=False, indent=1), encoding="utf-8")
+
     made = 0
-    for r in rows:
+    for r in civs:
         p = ROOT / "civ" / f"{r['id']}.html"
         if not p.exists():
             p.write_text(build_civ(r), encoding="utf-8")
             made += 1
-    print(f"index.html を更新、文明ページを {made} 件新規作成（全 {len(rows)} 件）")
+        later = "".join(f'<a href="../country/{c["id"]}.html">{e(c["name"])}</a>'
+                        for c in countries if r["id"] in c["prev"])
+        update_later_links(p, later)
+
+    (ROOT / "country").mkdir(exist_ok=True)
+    made_c = 0
+    for r in countries:
+        for p in r["prev"]:
+            if p not in civ_by_id:
+                print(f"注意：{r['name']} の前の時代 {p} というページIDがありません")
+        p = ROOT / "country" / f"{r['id']}.html"
+        if not p.exists():
+            p.write_text(build_country(r, civ_by_id), encoding="utf-8")
+            made_c += 1
+
+    (ROOT / "chronology.html").write_text(build_chronology(civs, countries), encoding="utf-8")
+    print(f"トップ・一覧・年表ページを更新。文明ページ {made} 件、国ページ {made_c} 件を新規作成"
+          f"（文明 {len(civs)} 件／国 {len(countries)} 件）")
 
 
 if __name__ == "__main__":

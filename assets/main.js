@@ -8,7 +8,14 @@
   const btnTime = document.getElementById('view-time');
   const noHit = document.getElementById('no-hit');
 
+  const modern = document.body.dataset.mode === 'modern';
   const bucket = (y) => {
+    if (modern) {
+      if (y <= 1800) return '1800年以前';
+      if (y <= 1900) return '1801〜1900年';
+      if (y <= 1945) return '1901〜1945年';
+      return '1946年〜';
+    }
     if (y <= -3000) return '紀元前3000年より前';
     if (y < 0) {
       const hi = Math.ceil(-y / 1000) * 1000;
