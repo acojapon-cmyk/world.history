@@ -60,6 +60,8 @@ CIV_META = {
     "ポルトガル海上帝国": ("portuguese-empire", "リスボン", 38.722, -9.139),
     "スペイン帝国": ("spanish-empire", "マドリード", 40.417, -3.704),
     "突厥": ("gokturk", "オルホン川流域（ホショー・ツァイダム）", 47.560, 102.830),
+    "アステカ": ("aztec", "テノチティトラン（メキシコシティ）", 19.435, -99.131),
+    "インカ": ("inca", "クスコ", -13.532, -71.968),
     "オルメカ": ("olmec", "ラ・ベンタ", 18.103, -94.041),
     "マヤ": ("maya", "ティカル", 17.222, -89.623),
     "チャビン": ("chavin", "チャビン・デ・ワンタル", -9.593, -77.177),
@@ -100,6 +102,15 @@ COUNTRY_META = {
     "ペルー": ("peru", -12.046, -77.043),
     "ブラジル": ("brazil", -15.794, -47.882),
 }
+
+# テーマページ（theme/<id>.html は手書き）。related に書いた文明・国のページに「関連テーマ」リンクが付く
+THEMES = [
+    dict(id="age-of-discovery", icon="⛵", title="大航海時代", era="15〜17世紀",
+         desc="コロンブス、ヴァスコ・ダ・ガマ、マゼラン。海の道で世界がひとつにつながった時代",
+         related=["civ/portuguese-empire", "civ/spanish-empire", "civ/aztec", "civ/inca",
+                  "civ/ottoman", "country/portugal", "country/spain", "country/mexico",
+                  "country/peru", "country/brazil", "country/japan", "country/usa"]),
+]
 
 AREA_META = {
     "西アジア": ("west-asia", "🏺"),
@@ -214,12 +225,29 @@ def build_home(civs, countries):
     </a>
   </main>
 
+  <section class="themes">
+    <h2>🧭 テーマで見る</h2>
+    <ul class="cards">
+{theme_cards()}
+    </ul>
+  </section>
+
   <footer class="site-footer">
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
 </body>
 </html>
 """
+
+
+def theme_cards(prefix=""):
+    return "\n".join(f"""      <li class="card area-theme">
+        <a href="{prefix}theme/{t['id']}.html">
+          <span class="card-name">{t['icon']} {e(t['title'])}</span>
+          <span class="card-era">{e(t['era'])}</span>
+          <span class="card-legacy">{e(t['desc'])}</span>
+        </a>
+      </li>""" for t in THEMES)
 
 
 def build_list(rows, mode):
@@ -348,6 +376,16 @@ def chrono_entries(civs, countries):
                 out.append(dict(y=r["start"], label=lab if kind == "civ" else year_text(r["start"]),
                                 area=r["area"], aid=aid, icon=icon, name=r["name"], href=href,
                                 text=text, major=True))
+    for t in THEMES:
+        page = ROOT / "theme" / f"{t['id']}.html"
+        if not page.exists():
+            continue
+        for lab, text in STEP_RE.findall(page.read_text(encoding="utf-8")):
+            y = parse_year(lab)
+            if y is not None:
+                out.append(dict(y=y, label=lab, area="テーマ", aid="theme", icon=t["icon"],
+                                name=t["title"], href=f"theme/{t['id']}.html",
+                                text=re.sub("<.*?>", "", text), major=False))
     out.sort(key=lambda x: (x["y"], x["name"]))
     return out
 
@@ -359,6 +397,8 @@ def build_chronology(civs, countries):
         aid = AREA_META[a][0]
         if aid not in [x[0] for x in areas]:
             areas.append((aid, AREA_META[a][1], "ヨーロッパ" if aid == "europe" else a))
+    if THEMES:
+        areas.append(("theme", "🧭", "テーマ"))
     chips = "\n".join(f'      <button type="button" data-area="{aid}">{icon} {e(n)}</button>'
                       for aid, icon, n in areas)
     blocks = []
@@ -539,23 +579,25 @@ def build_country(r, civ_by_id):
 """
 
 
-LATER_RE = re.compile(r"\n?    <!-- later:start -->.*?<!-- later:end -->\n", re.S)
-
-
-def update_later_links(path, links):
-    """古代の文明ページ末尾に「その後の国（近現代）」の欄を入れる／更新する。"""
+def update_block(path, key, label, links):
+    """個別ページ末尾の自動リンク欄（<!-- key:start --> 〜 <!-- key:end -->）を入れる／更新する。"""
     s = path.read_text(encoding="utf-8")
-    s = LATER_RE.sub("\n", s)
+    s = re.sub(rf"\n?    <!-- {key}:start -->.*?<!-- {key}:end -->\n", "\n", s, flags=re.S)
     if links:
-        block = f"""    <!-- later:start -->
-    <nav class="series later">
-      <p>⏩ その後の国（近現代）</p>
+        block = f"""    <!-- {key}:start -->
+    <nav class="series {key}">
+      <p>{label}</p>
       <div>{links}</div>
     </nav>
-    <!-- later:end -->
+    <!-- {key}:end -->
 """
         s = s.replace("  </main>", block + "  </main>", 1)
     path.write_text(s, encoding="utf-8")
+
+
+def theme_links(ref):
+    return "".join(f'<a href="../theme/{t["id"]}.html">{t["icon"]} {e(t["title"])}</a>'
+                   for t in THEMES if ref in t["related"])
 
 
 # ---------------------------------------------------------------- main
@@ -582,7 +624,8 @@ def main():
             made += 1
         later = "".join(f'<a href="../country/{c["id"]}.html">{e(c["name"])}</a>'
                         for c in countries if r["id"] in c["prev"])
-        update_later_links(p, later)
+        update_block(p, "later", "⏩ その後の国（近現代）", later)
+        update_block(p, "theme", "🧭 関連テーマ", theme_links(f"civ/{r['id']}"))
 
     (ROOT / "country").mkdir(exist_ok=True)
     made_c = 0
@@ -594,6 +637,7 @@ def main():
         if not p.exists():
             p.write_text(build_country(r, civ_by_id), encoding="utf-8")
             made_c += 1
+        update_block(p, "theme", "🧭 関連テーマ", theme_links(f"country/{r['id']}"))
 
     (ROOT / "chronology.html").write_text(build_chronology(civs, countries), encoding="utf-8")
     print(f"トップ・一覧・年表ページを更新。文明ページ {made} 件、国ページ {made_c} 件を新規作成"

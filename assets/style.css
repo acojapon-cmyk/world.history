@@ -254,3 +254,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
 .ev-name { font-size: .8rem; color: var(--accent); text-decoration: none; }
 .ev-text { font-size: .92rem; }
 .ev.major .ev-text { font-weight: 700; }
+
+/* ---------- テーマ ---------- */
+.area-theme { --accent: #1f5f8b; }
+.themes { max-width: 760px; margin: 0 auto; padding: 0 1rem; }
+.themes h2 { font-size: 1.15rem; margin: 1.6rem 0 .6rem; border-left: 6px solid #1f5f8b; padding-left: .6rem; }
+.themes .card-name { font-size: 1.15rem; }
