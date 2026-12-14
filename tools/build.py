@@ -261,6 +261,12 @@ THEMES = [
          desc="バスティーユ襲撃と人権宣言から、王の処刑、恐怖政治、ナポレオンの登場まで",
          related=["country/france", "country/austria", "country/uk", "country/belgium", "country/italy",
                   "country/switzerland", "country/spain", "country/germany", "country/japan"]),
+    dict(id="northern-ireland", icon="☘️", title="北アイルランド紛争", era="1968〜1998",
+         desc="カトリックとプロテスタント、アイルランドとイギリス。約3500人が亡くなった紛争と和平",
+         related=["country/uk", "civ/celts", "country/usa"]),
+    dict(id="basque", icon="🏔️", title="バスク独立運動", era="1959〜2018",
+         desc="ヨーロッパ最古の言葉を守る人びと。ゲルニカ爆撃、ETAのテロ、そして武装闘争の終わり",
+         related=["country/spain", "country/france", "civ/spanish-empire"]),
 ]
 
 AREA_META = {
