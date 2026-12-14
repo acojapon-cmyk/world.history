@@ -112,13 +112,14 @@ THEMES = [
          desc="コロンブス、ヴァスコ・ダ・ガマ、マゼラン。海の道で世界がひとつにつながった時代",
          related=["civ/portuguese-empire", "civ/spanish-empire", "civ/aztec", "civ/inca",
                   "civ/ottoman", "country/portugal", "country/spain", "country/mexico",
-                  "country/peru", "country/brazil", "country/japan", "country/usa"]),
+                  "country/peru", "country/brazil", "country/japan", "country/usa",
+                  "country/south-africa"]),
     dict(id="diaspora", icon="🕊️", title="ディアスポラ", era="紀元前8世紀〜現在",
          desc="故郷を離れ、世界に散らばった人びと。ユダヤ人、アフリカ系、華僑、日系人など",
          related=["civ/israel-judah", "civ/assyria", "civ/babylonia", "civ/achaemenid", "civ/rome",
                   "civ/ottoman", "civ/spanish-empire", "country/israel", "country/usa",
                   "country/brazil", "country/peru", "country/china", "country/india",
-                  "country/japan", "country/uk"]),
+                  "country/japan", "country/uk", "country/south-africa"]),
 ]
 
 AREA_META = {
