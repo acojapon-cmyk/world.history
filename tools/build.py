@@ -158,7 +158,7 @@ def build_index(rows):
   <p id="no-hit" hidden>見つかりませんでした。</p>
 
   <footer class="site-footer">
-    <p>各ページの見かた：いつ／どこ／誰／何を残したか／どことつながったか</p>
+    <p>各ページの見かた：いつ／どこ／誰／何を残したか／宗教／どことつながったか</p>
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
   <script src="assets/main.js"></script>
@@ -211,7 +211,12 @@ def build_civ(r):
     <section class="facet">
       <h2>📜 何を残したか</h2>
       <ul>{legacy}</ul>
-      <p class="todo">文字・法・宗教・建築などの詳細を追記予定</p>
+      <p class="todo">文字・法・建築・技術などの詳細を追記予定</p>
+    </section>
+
+    <section class="facet">
+      <h2>🛐 宗教</h2>
+      <p class="todo">信仰していた神々・教え、祭りや神殿、王と宗教の関係を追記予定</p>
     </section>
 
     <section class="facet">
