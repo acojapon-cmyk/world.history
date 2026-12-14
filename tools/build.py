@@ -113,6 +113,12 @@ COUNTRY_META = {
     "ジョージア": ("georgia", 41.716, 44.783),
     "インド": ("india", 28.614, 77.209),
     "パキスタン": ("pakistan", 33.684, 73.048),
+    "バングラデシュ": ("bangladesh", 23.810, 90.413),
+    "アフガニスタン": ("afghanistan", 34.555, 69.207),
+    "ネパール": ("nepal", 27.717, 85.324),
+    "ブータン": ("bhutan", 27.472, 89.639),
+    "スリランカ": ("sri-lanka", 6.927, 79.861),
+    "モルディブ": ("maldives", 4.175, 73.509),
     "中国": ("china", 39.904, 116.407),
     "日本": ("japan", 35.681, 139.767),
     "韓国": ("south-korea", 37.567, 126.978),
@@ -193,7 +199,7 @@ THEMES = [
                   "country/japan", "country/russia"]),
     dict(id="afghan-war", icon="⛰️", title="アフガン戦争", era="1979〜2021",
          desc="ソ連の侵攻、タリバンの台頭、9・11とアメリカの20年戦争。中村哲の用水路",
-         related=["country/pakistan", "country/iran", "country/russia", "country/usa",
+         related=["country/afghanistan", "country/pakistan", "country/iran", "country/russia", "country/usa",
                   "country/uk", "country/saudi-arabia", "country/japan", "civ/mughal"]),    dict(id="reformation", icon="✝️", title="宗教改革と宗教戦争", era="1517〜1648",
          desc="ルターの95か条からユグノー戦争、三十年戦争まで。カトリックとプロテスタントの分裂",
          related=["country/germany", "country/france", "country/uk", "country/spain", "country/czechia",
@@ -549,8 +555,14 @@ def build_chronology(civs, countries):
     b.addEventListener('click', function () {{
       document.querySelectorAll('.area-filter button').forEach(function (x) {{ x.classList.toggle('active', x === b); }});
       var a = b.dataset.area;
-      document.querySelectorAll('.ev').forEach(function (li) {{ li.hidden = !!a && li.dataset.area !== a; }});
-      document.querySelectorAll('.period').forEach(function (s) {{ s.hidden = !s.querySelector('.ev:not([hidden])'); }});
+      document.querySelectorAll('.ev').forEach(function (li) {{
+        var off = !!a && li.dataset.area !== a;
+        li.hidden = off; li.style.display = off ? 'none' : '';
+      }});
+      document.querySelectorAll('.period').forEach(function (s) {{
+        var off = !s.querySelector('.ev:not([hidden])');
+        s.hidden = off; s.style.display = off ? 'none' : '';
+      }});
     }});
   }});
   </script>
