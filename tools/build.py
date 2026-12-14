@@ -273,6 +273,9 @@ THEMES = [
     dict(id="katyn", icon="🌲", title="カチンの森虐殺事件", era="1940",
          desc="ソ連が約2万2000人のポーランド人将校や知識人を銃殺した事件と、50年続いたうそ",
          related=["country/poland", "country/russia", "country/ukraine", "country/belarus", "country/germany"]),
+    dict(id="gibraltar", icon="🪨", title="ジブラルタルの歴史", era="711〜現在",
+         desc="地中海の出入り口にそびえる岩山。ターリクの上陸からイギリスの要塞、スペインとの300年の領土問題まで",
+         related=["country/uk", "country/spain", "country/morocco", "country/malta", "civ/spanish-empire"]),
 ]
 
 AREA_META = {
