@@ -349,6 +349,11 @@
    "indus",
    "maurya",
    "gupta",
+   "vardhana",
+   "rajput",
+   "chola",
+   "delhi-sultanate",
+   "vijayanagara",
    "mughal"
   ]
  },
@@ -367,6 +372,7 @@
   "lon": 73.048,
   "prev": [
    "indus",
+   "delhi-sultanate",
    "mughal"
   ]
  },
