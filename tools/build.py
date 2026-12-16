@@ -163,6 +163,7 @@ THEME_EN = {
     "slave-trade": "Atlantic Slave Trade",
     "cultural-revolution": "Cultural Revolution", "tiananmen": "Tiananmen Square Protests and Massacre",
     "umbrella-movement": "Umbrella Movement", "arab-spring": "Arab Spring", "orange-revolution": "Orange Revolution",
+    "spanish-morocco": "Spanish Protectorate in Morocco",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -387,6 +388,9 @@ THEMES = [
     dict(id="orange-revolution", icon="🍊", title="オレンジ革命", era="2004〜2005",
          desc="不正選挙に抗議してキーウの独立広場を埋めたオレンジの人波。ウクライナの民主化と、ロシアとの対立の始まり",
          related=["country/ukraine", "country/russia", "country/georgia", "country/kyrgyzstan"]),
+    dict(id="spanish-morocco", icon="🇪🇸", title="スペイン保護領モロッコ", era="1912〜1956",
+         desc="スペインが北モロッコを治めた44年間。リフ戦争とアヌアルの惨事、そしてスペイン内戦はここから始まった",
+         related=["country/morocco", "country/spain", "theme/spanish-civil-war", "theme/gibraltar", "country/france", "theme/algerian-war"]),
 ]
 
 AREA_META = {
