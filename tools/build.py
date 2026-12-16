@@ -161,6 +161,8 @@ THEME_EN = {
     "spanish-civil-war": "Spanish Civil War",
     "opium-war": "Opium Wars",
     "slave-trade": "Atlantic Slave Trade",
+    "cultural-revolution": "Cultural Revolution", "tiananmen": "Tiananmen Square Protests and Massacre",
+    "umbrella-movement": "Umbrella Movement", "arab-spring": "Arab Spring", "orange-revolution": "Orange Revolution",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -370,6 +372,21 @@ THEMES = [
          desc="約1250万人のアフリカの人びとが大西洋を越えて運ばれた歴史。三角貿易、中間航路、廃止運動、そして今に残るもの",
          related=["country/portugal", "country/uk", "country/france", "country/spain", "country/brazil", "country/usa",
                   "country/colombia", "country/south-africa", "civ/portuguese-empire", "civ/spanish-empire"]),
+    dict(id="cultural-revolution", icon="📕", title="文化大革命", era="1966〜1976",
+         desc="毛沢東が若者たちを動員して始めた10年の政治運動。紅衛兵、四人組、そして失われた世代",
+         related=["country/china", "country/cambodia"]),
+    dict(id="tiananmen", icon="🏛️", title="天安門事件", era="1989",
+         desc="北京の天安門広場で民主化を求めた学生と市民を、軍が武力で鎮圧した事件",
+         related=["country/china", "country/hong-kong", "country/taiwan"]),
+    dict(id="umbrella-movement", icon="☂️", title="雨傘運動", era="2014",
+         desc="本当の普通選挙を求めて、香港の若者たちが79日間道路を占拠した運動",
+         related=["country/hong-kong", "country/china", "country/taiwan"]),
+    dict(id="arab-spring", icon="🌹", title="アラブの春", era="2010〜2012",
+         desc="チュニジアから広がった民主化を求める民衆の抗議。独裁の崩壊と、その後の内戦や揺り戻し",
+         related=["country/egypt", "country/morocco", "country/algeria", "country/saudi-arabia", "country/iran", "country/turkey"]),
+    dict(id="orange-revolution", icon="🍊", title="オレンジ革命", era="2004〜2005",
+         desc="不正選挙に抗議してキーウの独立広場を埋めたオレンジの人波。ウクライナの民主化と、ロシアとの対立の始まり",
+         related=["country/ukraine", "country/russia", "country/georgia", "country/kyrgyzstan"]),
 ]
 
 AREA_META = {
