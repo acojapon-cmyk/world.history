@@ -294,3 +294,4 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
 .site-header h1 .en { color: inherit; opacity: .85; font-size: .5em; margin-top: .2rem; }
 .section-tabs a .en, .area-nav a .en { font-size: .72em; }
 .section-tabs a .en { color: inherit; opacity: .75; }
+.period h2 .en, .area-filter button.active .en { color: inherit; opacity: .75; }
