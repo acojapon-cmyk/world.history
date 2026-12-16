@@ -406,7 +406,7 @@ def page_head(title, prefix, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216d">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216e">
 </head>
 """
 
@@ -575,11 +575,11 @@ def build_list(rows, mode):
 
 # ---------------------------------------------------------------- chronology
 
-PERIODS = [(-10**6, -3001, "紀元前3001年より前"), (-3000, -2001, "紀元前3000〜前2001年"),
-           (-2000, -1001, "紀元前2000〜前1001年"), (-1000, -1, "紀元前1000〜前1年"),
-           (1, 500, "1〜500年"), (501, 1000, "501〜1000年"), (1001, 1500, "1001〜1500年"),
-           (1501, 1800, "1501〜1800年"), (1801, 1900, "1801〜1900年"),
-           (1901, 1945, "1901〜1945年"), (1946, 10**6, "1946年〜現在")]
+PERIODS = [(-10**6, -3001, "紀元前3001年より前", "Before 3000 BC"), (-3000, -2001, "紀元前3000〜前2001年", "3000–2001 BC"),
+           (-2000, -1001, "紀元前2000〜前1001年", "2000–1001 BC"), (-1000, -1, "紀元前1000〜前1年", "1000–1 BC"),
+           (1, 500, "1〜500年", "AD 1–500"), (501, 1000, "501〜1000年", "501–1000"), (1001, 1500, "1001〜1500年", "1001–1500"),
+           (1501, 1800, "1501〜1800年", "1501–1800"), (1801, 1900, "1801〜1900年", "1801–1900"),
+           (1901, 1945, "1901〜1945年", "1901–1945"), (1946, 10**6, "1946年〜現在", "1946–present")]
 
 STEP_RE = re.compile(r"<li><span>(.*?)</span>(.*?)</li>")
 YEAR_RE = re.compile(r"(前)?\s*(\d+)")
@@ -601,6 +601,7 @@ def chrono_entries(civs, countries):
     """一覧の「始まり」と、肉付けしたページの年表（.steps）から出来事を集める。"""
     out = []
     for kind, rows, sub in (("civ", civs, "civ"), ("country", countries, "country")):
+        en = (CIV_EN if kind == "civ" else COUNTRY_EN).get
         for r in rows:
             aid, icon = AREA_META[r["area"]]
             href = f"{sub}/{r['id']}.html"
@@ -611,13 +612,13 @@ def chrono_entries(civs, countries):
                     y = parse_year(lab)
                     if y is not None:
                         out.append(dict(y=y, label=lab, area=r["area"], aid=aid, icon=icon,
-                                        name=r["name"], href=href, text=re.sub("<.*?>", "", text),
-                                        major=False))
+                                        name=r["name"], en=en(r["name"], ""), href=href,
+                                        text=re.sub("<.*?>", "", text), major=False))
             else:
                 lab = r["era"].split("〜")[0].split("／")[0] if kind == "civ" else r["era"].split("／")[0]
                 text = (f"{r['name']}がおこる" if kind == "civ" else f"{r['name']}：{r['era'].split('／')[0]}")
                 out.append(dict(y=r["start"], label=lab if kind == "civ" else year_text(r["start"]),
-                                area=r["area"], aid=aid, icon=icon, name=r["name"], href=href,
+                                area=r["area"], aid=aid, icon=icon, name=r["name"], en=en(r["name"], ""), href=href,
                                 text=text, major=True))
     for t in THEMES:
         page = ROOT / "theme" / f"{t['id']}.html"
@@ -627,7 +628,7 @@ def chrono_entries(civs, countries):
             y = parse_year(lab)
             if y is not None:
                 out.append(dict(y=y, label=lab, area="テーマ", aid="theme", icon=t["icon"],
-                                name=t["title"], href=f"theme/{t['id']}.html",
+                                name=t["title"], en=THEME_EN.get(t["id"], ""), href=f"theme/{t['id']}.html",
                                 text=re.sub("<.*?>", "", text), major=False))
     out.sort(key=lambda x: (x["y"], x["name"]))
     return out
@@ -639,7 +640,8 @@ def build_chronology(civs, countries):
     for a in list(dict.fromkeys([r["area"] for r in civs] + [r["area"] for r in countries])):
         aid = AREA_META[a][0]
         if aid not in [x[0] for x in areas]:
-            areas.append((aid, AREA_META[a][1], "ヨーロッパ（古代〜近世）" if aid == "europe" else a))
+            areas.append((aid, AREA_META[a][1], "ヨーロッパ（古代〜近世）" if aid == "europe" else a,
+                          "Europe (Ancient to Early Modern)" if aid == "europe" else AREA_EN.get(a, "")))
     # 西・東ヨーロッパ（近現代）は「ヨーロッパ（古代〜近世）」のすぐ後ろに並べる
     order = [x[0] for x in areas]
     if "europe" in order:
@@ -648,37 +650,37 @@ def build_chronology(civs, countries):
         i = [x[0] for x in rest].index("europe") + 1
         areas = rest[:i] + eu + rest[i:]
     if THEMES:
-        areas.append(("theme", "🧭", "テーマ"))
-    chips = "\n".join(f'      <button type="button" data-area="{aid}">{icon} {e(n)}</button>'
-                      for aid, icon, n in areas)
+        areas.append(("theme", "🧭", "テーマ", "Themes"))
+    chips = "\n".join(f'      <button type="button" data-area="{aid}">{icon} {e(n)} <span class="en">{e(n_en)}</span></button>'
+                      for aid, icon, n, n_en in areas)
     blocks = []
-    for lo, hi, title in PERIODS:
+    for lo, hi, title, title_en in PERIODS:
         items = [x for x in entries if lo <= x["y"] <= hi]
         if not items:
             continue
         lis = "\n".join(f"""        <li class="ev area-{x['aid']}{' major' if x['major'] else ''}" data-area="{x['aid']}">
           <span class="ev-year">{e(x['label'])}</span>
-          <a class="ev-name" href="{x['href']}">{x['icon']} {e(x['name'])}</a>
+          <a class="ev-name" href="{x['href']}">{x['icon']} {e(x['name'])}{' <span class="en">' + e(x['en']) + '</span>' if x['en'] else ''}</a>
           <span class="ev-text">{e(x['text'])}</span>
         </li>""" for x in items)
         blocks.append(f"""    <section class="period">
-      <h2>{title}</h2>
+      <h2>{title} <span class="en">{title_en}</span></h2>
       <ol class="chrono">
 {lis}
       </ol>
     </section>""")
-    return page_head("世界史年表｜世界史を知ろう", "", "世界の文明・国の始まりと主な出来事の年表") + f"""<body class="home list-chronology">
+    return page_head("世界史年表｜世界史を知ろう / World History Timeline", "", "世界の文明・国の始まりと主な出来事の年表") + f"""<body class="home list-chronology">
   <header class="site-header small">
     <p class="home-link"><a href="index.html">🏠 世界史を知ろう トップへ</a></p>
-    <h1>世界史年表</h1>
+    <h1>世界史年表 <span class="en">World History Timeline</span></h1>
   </header>
 
   <nav class="section-tabs" aria-label="時代">
-{section_tabs("chronology")}
+{section_tabs("chronology", True)}
   </nav>
 
   <nav class="area-filter" aria-label="エリアで絞り込み">
-      <button type="button" data-area="" class="active">すべて</button>
+      <button type="button" data-area="" class="active">すべて <span class="en">All</span></button>
 {chips}
   </nav>
 
@@ -687,7 +689,7 @@ def build_chronology(civs, countries):
   </main>
 
   <footer class="site-footer">
-    <p>各文明・国の「始まり」と、くわしく書いたページの年表から自動でまとめています。</p>
+    <p>各文明・国の「始まり」と、くわしく書いたページの年表から自動でまとめています。 <span class="en">Compiled from the timelines on each page.</span></p>
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
   <script>
