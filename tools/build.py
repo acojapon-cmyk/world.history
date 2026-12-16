@@ -158,6 +158,7 @@ THEME_EN = {
     "katyn": "Katyn Massacre", "gibraltar": "History of Gibraltar",
     "algerian-war": "Algerian War of Independence",
     "intifada": "Intifada (Palestinian Uprisings)",
+    "spanish-civil-war": "Spanish Civil War",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -355,6 +356,9 @@ THEMES = [
     dict(id="intifada", icon="✊", title="インティファーダ", era="1987〜1993／2000〜2005",
          desc="イスラエルの占領に対するパレスチナ人の二度の民衆蜂起。石の蜂起から自爆テロ、オスロ合意と分離壁まで",
          related=["country/israel", "country/egypt", "country/usa", "country/iran"]),
+    dict(id="spanish-civil-war", icon="🇪🇸", title="スペイン内戦", era="1936〜1939",
+         desc="共和国とフランコの反乱軍が戦った3年間。ゲルニカ、国際旅団、そして第二次世界大戦の前哨戦",
+         related=["country/spain", "country/germany", "country/italy", "country/russia", "country/mexico", "country/france"]),
 ]
 
 AREA_META = {
