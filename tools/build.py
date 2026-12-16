@@ -165,6 +165,7 @@ THEME_EN = {
     "umbrella-movement": "Umbrella Movement", "arab-spring": "Arab Spring", "orange-revolution": "Orange Revolution",
     "spanish-morocco": "Spanish Protectorate in Morocco",
     "kosovo-war": "Kosovo War",
+    "kurds": "The Kurds",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -395,6 +396,9 @@ THEMES = [
     dict(id="kosovo-war", icon="⚔️", title="コソボ紛争", era="1998〜1999",
          desc="セルビアとアルバニア系住民が争ったコソボの戦争。NATOの78日間の空爆、難民、そして2008年の独立宣言",
          related=["theme/balkans", "country/serbia", "country/albania", "country/north-macedonia", "country/montenegro", "country/russia"]),
+    dict(id="kurds", icon="☀️", title="クルド人", era="古代〜現在",
+         desc="国を持たない世界最大の民族。トルコ・イラク・イラン・シリアに分けられたクルド人の歴史と、自治・独立をめぐる戦い",
+         related=["country/turkey", "country/iraq", "country/iran", "theme/arab-spring", "theme/ww1", "theme/diaspora"]),
 ]
 
 AREA_META = {
