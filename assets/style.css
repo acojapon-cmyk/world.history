@@ -289,6 +289,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 1rem; }
 /* 英語の併記（古代〜近世の一覧） */
 .en { font-size: .78em; font-weight: normal; color: var(--muted); margin-left: .35em; letter-spacing: 0; }
 .card-name .en, .site-header h1 .en { display: block; margin-left: 0; }
+.themes h2 .en { font-size: .65em; }
+.gate-title .en { display: block; margin-left: 0; font-size: .55em; }
 .site-header h1 .en { color: inherit; opacity: .85; font-size: .5em; margin-top: .2rem; }
 .section-tabs a .en, .area-nav a .en { font-size: .72em; }
 .section-tabs a .en { color: inherit; opacity: .75; }
