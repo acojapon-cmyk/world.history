@@ -166,6 +166,7 @@ THEME_EN = {
     "spanish-morocco": "Spanish Protectorate in Morocco",
     "kosovo-war": "Kosovo War",
     "kurds": "The Kurds",
+    "roma": "The Roma (Gypsies)",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -399,6 +400,9 @@ THEMES = [
     dict(id="kurds", icon="☀️", title="クルド人", era="古代〜現在",
          desc="国を持たない世界最大の民族。トルコ・イラク・イラン・シリアに分けられたクルド人の歴史と、自治・独立をめぐる戦い",
          related=["country/turkey", "country/iraq", "country/iran", "theme/arab-spring", "theme/ww1", "theme/diaspora"]),
+    dict(id="roma", icon="🎻", title="ロマ（ジプシー）", era="10世紀ごろ〜現在",
+         desc="インドから旅立ち、ヨーロッパ最大の少数民族となったロマ。「ジプシー」という呼び名、奴隷制、ナチスによる虐殺、今も続く差別",
+         related=["country/india", "country/romania", "country/hungary", "country/spain", "theme/ww2", "theme/diaspora"]),
 ]
 
 AREA_META = {
