@@ -157,6 +157,7 @@ THEME_EN = {
     "northern-ireland": "The Troubles (Northern Ireland)", "basque": "Basque Independence Movement",
     "katyn": "Katyn Massacre", "gibraltar": "History of Gibraltar",
     "algerian-war": "Algerian War of Independence",
+    "intifada": "Intifada (Palestinian Uprisings)",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -351,6 +352,9 @@ THEMES = [
     dict(id="algerian-war", icon="🇩🇿", title="アルジェリア戦争", era="1954〜1962",
          desc="フランスからの独立をめぐる8年間の戦争。アルジェの戦い、拷問、ド・ゴール、そして今も続く記憶の争い",
          related=["country/algeria", "country/france", "country/morocco", "country/egypt"]),
+    dict(id="intifada", icon="✊", title="インティファーダ", era="1987〜1993／2000〜2005",
+         desc="イスラエルの占領に対するパレスチナ人の二度の民衆蜂起。石の蜂起から自爆テロ、オスロ合意と分離壁まで",
+         related=["country/israel", "country/egypt", "country/usa", "country/iran"]),
 ]
 
 AREA_META = {
