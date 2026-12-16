@@ -87,6 +87,41 @@ CIV_META = {
     "アユタヤ朝": ("ayutthaya", "アユタヤ", 14.355, 100.568),
 }
 
+# 古代〜近世の一覧（ancient.html）で併記する英語名
+CIV_EN = {
+    "シュメール": "Sumer", "バビロニア": "Babylonia", "アッシリア": "Assyria", "ヒッタイト": "Hittites",
+    "フェニキア": "Phoenicia", "イスラエル・ユダ王国": "Kingdoms of Israel and Judah",
+    "ペルシア（アケメネス朝）": "Achaemenid Persian Empire", "パルティア": "Parthian Empire",
+    "ペルシア（ササン朝）": "Sasanian Persian Empire", "エジプト": "Ancient Egypt", "クシュ": "Kingdom of Kush",
+    "カルタゴ": "Carthage", "アクスム": "Kingdom of Aksum", "ギリシア": "Ancient Greece",
+    "アレクサンドロス大王とヘレニズム世界": "Alexander the Great and the Hellenistic World", "ローマ": "Ancient Rome",
+    "ケルト": "The Celts", "ブリテン（鉄器時代・ローマ期）": "Britain (Iron Age and Roman Britain)",
+    "アングロ・サクソン王国": "Anglo-Saxon Kingdoms",
+    "イングランド王国（ノルマン朝〜薔薇戦争）": "Kingdom of England (Normans to the Wars of the Roses)",
+    "イングランド王国（テューダー朝・ステュアート朝）": "Kingdom of England (Tudors and Stuarts)",
+    "スコットランド王国": "Kingdom of Scotland", "インダス文明": "Indus Valley Civilization",
+    "マウリヤ朝": "Maurya Empire", "グプタ朝": "Gupta Empire", "ヴァルダナ朝": "Vardhana Dynasty (Harsha)",
+    "ラージプート諸王国": "Rajput Kingdoms", "チョーラ朝": "Chola Dynasty", "デリー・スルタン朝": "Delhi Sultanate",
+    "ヴィジャヤナガル王国": "Vijayanagara Empire", "ムガル帝国": "Mughal Empire",
+    "殷": "Shang Dynasty", "周": "Zhou Dynasty", "秦": "Qin Dynasty", "漢": "Han Dynasty",
+    "朝鮮（古朝鮮〜三国時代）": "Korea (Gojoseon to the Three Kingdoms)", "日本（弥生〜飛鳥）": "Japan (Yayoi to Asuka)",
+    "スキタイ": "Scythians", "匈奴": "Xiongnu", "セルジューク朝": "Seljuk Empire", "オスマン帝国": "Ottoman Empire",
+    "ヴァイキング（ノルマン人）": "Vikings (Norsemen)", "大モラヴィア王国": "Great Moravia", "キエフ・ルーシ": "Kievan Rus'",
+    "モスクワ大公国": "Grand Duchy of Moscow", "ポルトガル海上帝国": "Portuguese Empire", "スペイン帝国": "Spanish Empire",
+    "突厥": "Göktürks (Turkic Khaganate)", "アステカ": "Aztec Empire", "インカ": "Inca Empire",
+    "モンゴル帝国": "Mongol Empire", "オルメカ": "Olmec Civilization", "マヤ": "Maya Civilization",
+    "チャビン": "Chavín Culture", "ナスカ": "Nazca Culture",
+    "扶南・アンコール朝（クメール王国）": "Funan and the Khmer Empire (Angkor)", "シュリーヴィジャヤ": "Srivijaya",
+    "マジャパヒト王国": "Majapahit Empire", "パガン朝": "Pagan Kingdom", "大越（李朝・陳朝・黎朝）": "Đại Việt (Lý, Trần and Lê Dynasties)",
+    "アユタヤ朝": "Ayutthaya Kingdom",
+}
+AREA_EN = {
+    "西アジア": "West Asia", "アフリカ": "Africa", "ヨーロッパ・地中海": "Europe and the Mediterranean",
+    "ヨーロッパ": "Europe", "西ヨーロッパ": "Western Europe", "東ヨーロッパ": "Eastern Europe",
+    "南アジア": "South Asia", "東アジア": "East Asia", "東南アジア": "Southeast Asia",
+    "中央ユーラシア": "Central Eurasia", "南北アメリカ": "The Americas", "オセアニア": "Oceania",
+}
+
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
 COUNTRY_META = {
     "トルコ共和国": ("turkey", 39.933, 32.860),
@@ -335,17 +370,18 @@ def page_head(title, prefix, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216b">
 </head>
 """
 
 
-def section_tabs(current):
-    tabs = [("index.html", "home", "🏠 トップ"), ("ancient.html", "ancient", "🏛️ 古代〜近世"), ("modern.html", "modern", "🌐 近現代"),
-            ("chronology.html", "chronology", "📅 年表")]
+def section_tabs(current, english=False):
+    tabs = [("index.html", "home", "🏠 トップ", "Home"), ("ancient.html", "ancient", "🏛️ 古代〜近世", "Ancient"),
+            ("modern.html", "modern", "🌐 近現代", "Modern"), ("chronology.html", "chronology", "📅 年表", "Timeline")]
     return "\n".join(
-        f'      <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>'
-        for h, k, t in tabs)
+        f'      <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}'
+        + (f' <span class="en">{en}</span>' if english else "") + '</a>'
+        for h, k, t, en in tabs)
 
 
 def map_block(r):
@@ -423,7 +459,8 @@ def build_list(rows, mode):
     ancient = mode == "ancient"
     sub = "civ" if ancient else "country"
     title = "古代〜近世（文明・王国別）" if ancient else "近現代（国別）"
-    placeholder = "文明・人物・キーワードで検索" if ancient else "国・人物・出来事で検索"
+    en = (lambda s: f' <span class="en">{e(s)}</span>') if ancient else (lambda s: "")
+    placeholder = "文明・人物・キーワードで検索 / Search" if ancient else "国・人物・出来事で検索"
     pin, legacy_icon = ("📍", "") if ancient else ("🏙️ 首都：", "📌 ")
 
     areas = []
@@ -431,7 +468,7 @@ def build_list(rows, mode):
         if r["area"] not in areas:
             areas.append(r["area"])
     nav = "\n".join(
-        f'      <a href="#{AREA_META[a][0]}">{AREA_META[a][1]} {e(a)}</a>' for a in areas)
+        f'      <a href="#{AREA_META[a][0]}">{AREA_META[a][1]} {e(a)}{en(AREA_EN.get(a, ""))}</a>' for a in areas)
 
     sections = []
     for a in areas:
@@ -440,8 +477,8 @@ def build_list(rows, mode):
         for r in [x for x in rows if x["area"] == a]:
             cards.append(f"""        <li class="card" data-start="{r['start']}" data-area="{aid}">
           <a href="{sub}/{r['id']}.html">
-            <span class="card-area">{icon} {e(a)}</span>
-            <span class="card-name">{e(r['name'])}</span>
+            <span class="card-area">{icon} {e(a)}{en(AREA_EN.get(a, ""))}</span>
+            <span class="card-name">{e(r['name'])}{en(CIV_EN.get(r['name'], ""))}</span>
             <span class="card-era">{e(r['era'])}</span>
             <span class="card-place">{pin} {e(r['place'])}</span>
             <span class="card-people">👑 {e(r['people'])}</span>
@@ -449,29 +486,29 @@ def build_list(rows, mode):
           </a>
         </li>""")
         sections.append(f"""    <section class="area area-{aid}" id="{aid}">
-      <h2>{icon} {e(a)} <small>{len(cards)}</small></h2>
+      <h2>{icon} {e(a)}{en(AREA_EN.get(a, ""))} <small>{len(cards)}</small></h2>
       <ul class="cards">
 {chr(10).join(cards)}
       </ul>
     </section>""")
 
-    howto = ("いつ／どこ／誰／何を残したか／宗教／どことつながったか" if ancient
+    howto = ("いつ When／どこ Where／誰 Who／何を残したか Legacy／宗教 Religion／どことつながったか Connections" if ancient
              else "いつ／どこ／誰／主な出来事／宗教／どことつながったか／前の時代")
-    return page_head(f"{title}｜世界史を知ろう", "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
+    return page_head(f"{title}｜世界史を知ろう" + (" / Ancient to Early Modern" if ancient else ""), "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
   <header class="site-header small">
     <p class="home-link"><a href="index.html">🏠 世界史を知ろう トップへ</a></p>
-    <h1>{title}</h1>
+    <h1>{title}{en("Ancient to Early Modern: Civilizations and Kingdoms")}</h1>
   </header>
 
   <nav class="section-tabs" aria-label="時代">
-{section_tabs(mode)}
+{section_tabs(mode, ancient)}
   </nav>
 
   <div class="toolbar">
     <input id="search" type="search" placeholder="{placeholder}" aria-label="検索">
     <div class="view-switch" role="tablist">
-      <button id="view-area" class="active" type="button">エリア別</button>
-      <button id="view-time" type="button">年代順</button>
+      <button id="view-area" class="active" type="button">エリア別{en("By Region")}</button>
+      <button id="view-time" type="button">年代順{en("By Date")}</button>
     </div>
   </div>
 
@@ -487,13 +524,13 @@ def build_list(rows, mode):
     <ol class="timeline"></ol>
   </main>
 
-  <p id="no-hit" hidden>見つかりませんでした。</p>
+  <p id="no-hit" hidden>見つかりませんでした。{en("No results.")}</p>
 
   <footer class="site-footer">
     <p>各ページの見かた：{howto}</p>
-    <p>年代はおおよその目安です（諸説あり）。</p>
+    <p>年代はおおよその目安です（諸説あり）。{en("Dates are approximate.")}</p>
   </footer>
-  <script src="assets/main.js"></script>
+  <script src="assets/main.js?v=20261216"></script>
 </body>
 </html>
 """
