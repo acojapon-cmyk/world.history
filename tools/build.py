@@ -164,6 +164,7 @@ THEME_EN = {
     "cultural-revolution": "Cultural Revolution", "tiananmen": "Tiananmen Square Protests and Massacre",
     "umbrella-movement": "Umbrella Movement", "arab-spring": "Arab Spring", "orange-revolution": "Orange Revolution",
     "spanish-morocco": "Spanish Protectorate in Morocco",
+    "kosovo-war": "Kosovo War",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -391,6 +392,9 @@ THEMES = [
     dict(id="spanish-morocco", icon="🇪🇸", title="スペイン保護領モロッコ", era="1912〜1956",
          desc="スペインが北モロッコを治めた44年間。リフ戦争とアヌアルの惨事、そしてスペイン内戦はここから始まった",
          related=["country/morocco", "country/spain", "theme/spanish-civil-war", "theme/gibraltar", "country/france", "theme/algerian-war"]),
+    dict(id="kosovo-war", icon="⚔️", title="コソボ紛争", era="1998〜1999",
+         desc="セルビアとアルバニア系住民が争ったコソボの戦争。NATOの78日間の空爆、難民、そして2008年の独立宣言",
+         related=["theme/balkans", "country/serbia", "country/albania", "country/north-macedonia", "country/montenegro", "country/russia"]),
 ]
 
 AREA_META = {
