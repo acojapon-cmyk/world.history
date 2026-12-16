@@ -122,6 +122,42 @@ AREA_EN = {
     "中央ユーラシア": "Central Eurasia", "南北アメリカ": "The Americas", "オセアニア": "Oceania",
 }
 
+COUNTRY_EN = {
+    "トルコ共和国": "Republic of Türkiye", "イラン": "Iran", "イラク": "Iraq", "サウジアラビア": "Saudi Arabia",
+    "イスラエル": "Israel", "エチオピア": "Ethiopia", "エジプト": "Egypt", "モロッコ": "Morocco", "アルジェリア": "Algeria",
+    "南アフリカ": "South Africa", "イギリス": "United Kingdom", "フランス": "France", "スペイン": "Spain",
+    "ポルトガル": "Portugal", "イタリア": "Italy", "マルタ": "Malta", "ギリシャ": "Greece", "ドイツ": "Germany",
+    "スイス": "Switzerland", "オーストリア": "Austria", "ベルギー": "Belgium", "ルクセンブルク": "Luxembourg",
+    "リヒテンシュタイン": "Liechtenstein", "スウェーデン": "Sweden", "ノルウェー": "Norway", "デンマーク": "Denmark",
+    "フィンランド": "Finland", "アイスランド": "Iceland", "ポーランド": "Poland", "チェコ": "Czechia", "ロシア": "Russia",
+    "ウクライナ": "Ukraine", "ハンガリー": "Hungary", "スロバキア": "Slovakia", "ルーマニア": "Romania",
+    "ブルガリア": "Bulgaria", "セルビア": "Serbia", "アルバニア": "Albania", "スロベニア": "Slovenia",
+    "クロアチア": "Croatia", "ジョージア": "Georgia", "ボスニア・ヘルツェゴビナ": "Bosnia and Herzegovina",
+    "モンテネグロ": "Montenegro", "北マケドニア": "North Macedonia", "モルドバ": "Moldova", "ベラルーシ": "Belarus",
+    "エストニア": "Estonia", "ラトビア": "Latvia", "リトアニア": "Lithuania", "アルメニア": "Armenia",
+    "アゼルバイジャン": "Azerbaijan", "インド": "India", "パキスタン": "Pakistan", "バングラデシュ": "Bangladesh",
+    "アフガニスタン": "Afghanistan", "ネパール": "Nepal", "ブータン": "Bhutan", "スリランカ": "Sri Lanka",
+    "モルディブ": "Maldives", "中国": "China", "日本": "Japan", "韓国": "South Korea", "北朝鮮": "North Korea",
+    "台湾": "Taiwan", "ベトナム": "Vietnam", "タイ": "Thailand", "カンボジア": "Cambodia", "ラオス": "Laos",
+    "ミャンマー": "Myanmar", "マレーシア": "Malaysia", "シンガポール": "Singapore", "インドネシア": "Indonesia",
+    "フィリピン": "Philippines", "ブルネイ": "Brunei", "東ティモール": "Timor-Leste", "モンゴル": "Mongolia",
+    "カザフスタン": "Kazakhstan", "ウズベキスタン": "Uzbekistan", "キルギス": "Kyrgyzstan", "タジキスタン": "Tajikistan",
+    "トルクメニスタン": "Turkmenistan", "アメリカ合衆国": "United States", "カナダ": "Canada", "メキシコ": "Mexico",
+    "ペルー": "Peru", "ブラジル": "Brazil", "コロンビア": "Colombia", "ベネズエラ": "Venezuela", "パラグアイ": "Paraguay",
+    "アルゼンチン": "Argentina", "チリ": "Chile", "エクアドル": "Ecuador", "ボリビア": "Bolivia", "ウルグアイ": "Uruguay",
+}
+THEME_EN = {
+    "age-of-discovery": "Age of Discovery", "diaspora": "Diasporas", "soviet-union": "The Soviet Union",
+    "ww1": "World War I", "ww2": "World War II", "pacific-war": "Second Sino-Japanese War and the Pacific War",
+    "native-americans": "Native Americans", "balkans": "The Balkans", "caribbean": "The Caribbean",
+    "korean-war": "Korean War", "vietnam-war": "Vietnam War", "afghan-war": "Wars in Afghanistan",
+    "reformation": "Reformation and Wars of Religion", "cossacks": "The Cossacks",
+    "industrial-revolution": "Industrial Revolution", "cuban-missile-crisis": "Cuban Revolution and Cuban Missile Crisis",
+    "american-revolution": "American Revolutionary War", "french-revolution": "French Revolution",
+    "northern-ireland": "The Troubles (Northern Ireland)", "basque": "Basque Independence Movement",
+    "katyn": "Katyn Massacre", "gibraltar": "History of Gibraltar",
+}
+
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
 COUNTRY_META = {
     "トルコ共和国": ("turkey", 39.933, 32.860),
@@ -370,7 +406,7 @@ def page_head(title, prefix, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216b">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216d">
 </head>
 """
 
@@ -412,26 +448,26 @@ def build_home(civs, countries):
   <main class="gates">
     <a class="gate gate-ancient" href="ancient.html">
       <span class="gate-icon">🏛️</span>
-      <span class="gate-title">古代〜近世</span>
+      <span class="gate-title">古代〜近世 <span class="en">Ancient to Early Modern</span></span>
       <span class="gate-sub">文明・王国別</span>
       <span class="gate-desc">シュメールやエジプトから、オスマン帝国やスペイン帝国まで。{len(civs)}の文明・王国</span>
     </a>
     <a class="gate gate-modern" href="modern.html">
       <span class="gate-icon">🌐</span>
-      <span class="gate-title">近現代</span>
+      <span class="gate-title">近現代 <span class="en">Modern History</span></span>
       <span class="gate-sub">国別</span>
       <span class="gate-desc">いまの国ができてから現在まで。{len(countries)}か国</span>
     </a>
     <a class="gate gate-chrono" href="chronology.html">
       <span class="gate-icon">📅</span>
-      <span class="gate-title">世界史年表</span>
+      <span class="gate-title">世界史年表 <span class="en">World History Timeline</span></span>
       <span class="gate-sub">全エリアを年代順に</span>
       <span class="gate-desc">文明・国の始まりと主な出来事を、一本の年表でたどる</span>
     </a>
   </main>
 
   <section class="themes">
-    <h2>🧭 テーマで見る</h2>
+    <h2>🧭 テーマで見る <span class="en">Themes</span></h2>
     <ul class="cards">
 {theme_cards()}
     </ul>
@@ -448,7 +484,7 @@ def build_home(civs, countries):
 def theme_cards(prefix=""):
     return "\n".join(f"""      <li class="card area-theme">
         <a href="{prefix}theme/{t['id']}.html">
-          <span class="card-name">{t['icon']} {e(t['title'])}</span>
+          <span class="card-name">{t['icon']} {e(t['title'])} <span class="en">{e(THEME_EN.get(t['id'], ""))}</span></span>
           <span class="card-era">{e(t['era'])}</span>
           <span class="card-legacy">{e(t['desc'])}</span>
         </a>
@@ -459,8 +495,9 @@ def build_list(rows, mode):
     ancient = mode == "ancient"
     sub = "civ" if ancient else "country"
     title = "古代〜近世（文明・王国別）" if ancient else "近現代（国別）"
-    en = (lambda s: f' <span class="en">{e(s)}</span>') if ancient else (lambda s: "")
-    placeholder = "文明・人物・キーワードで検索 / Search" if ancient else "国・人物・出来事で検索"
+    en = lambda s: f' <span class="en">{e(s)}</span>' if s else ""
+    name_en = CIV_EN if ancient else COUNTRY_EN
+    placeholder = "文明・人物・キーワードで検索 / Search" if ancient else "国・人物・出来事で検索 / Search"
     pin, legacy_icon = ("📍", "") if ancient else ("🏙️ 首都：", "📌 ")
 
     areas = []
@@ -478,7 +515,7 @@ def build_list(rows, mode):
             cards.append(f"""        <li class="card" data-start="{r['start']}" data-area="{aid}">
           <a href="{sub}/{r['id']}.html">
             <span class="card-area">{icon} {e(a)}{en(AREA_EN.get(a, ""))}</span>
-            <span class="card-name">{e(r['name'])}{en(CIV_EN.get(r['name'], ""))}</span>
+            <span class="card-name">{e(r['name'])}{en(name_en.get(r['name'], ""))}</span>
             <span class="card-era">{e(r['era'])}</span>
             <span class="card-place">{pin} {e(r['place'])}</span>
             <span class="card-people">👑 {e(r['people'])}</span>
@@ -493,15 +530,15 @@ def build_list(rows, mode):
     </section>""")
 
     howto = ("いつ When／どこ Where／誰 Who／何を残したか Legacy／宗教 Religion／どことつながったか Connections" if ancient
-             else "いつ／どこ／誰／主な出来事／宗教／どことつながったか／前の時代")
-    return page_head(f"{title}｜世界史を知ろう" + (" / Ancient to Early Modern" if ancient else ""), "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
+             else "いつ When／どこ Where／誰 Who／主な出来事 Key Events／宗教 Religion／どことつながったか Connections／前の時代 Earlier Eras")
+    return page_head(f"{title}｜世界史を知ろう" + (" / Ancient to Early Modern" if ancient else " / Modern History"), "", f"世界史を知ろう：{title}の一覧") + f"""<body class="home list-{mode}" data-mode="{mode}">
   <header class="site-header small">
     <p class="home-link"><a href="index.html">🏠 世界史を知ろう トップへ</a></p>
-    <h1>{title}{en("Ancient to Early Modern: Civilizations and Kingdoms")}</h1>
+    <h1>{title}{en("Ancient to Early Modern: Civilizations and Kingdoms" if ancient else "Modern History: Countries")}</h1>
   </header>
 
   <nav class="section-tabs" aria-label="時代">
-{section_tabs(mode, ancient)}
+{section_tabs(mode, True)}
   </nav>
 
   <div class="toolbar">
@@ -530,7 +567,7 @@ def build_list(rows, mode):
     <p>各ページの見かた：{howto}</p>
     <p>年代はおおよその目安です（諸説あり）。{en("Dates are approximate.")}</p>
   </footer>
-  <script src="assets/main.js?v=20261216"></script>
+  <script src="assets/main.js?v=20261216c"></script>
 </body>
 </html>
 """

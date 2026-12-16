@@ -11,10 +11,10 @@
   const modern = document.body.dataset.mode === 'modern';
   const bucket = (y) => {
     if (modern) {
-      if (y <= 1800) return '1800年以前';
-      if (y <= 1900) return '1801〜1900年';
-      if (y <= 1945) return '1901〜1945年';
-      return '1946年〜';
+      if (y <= 1800) return '1800年以前 / Before 1801';
+      if (y <= 1900) return '1801〜1900年 / 1801–1900';
+      if (y <= 1945) return '1901〜1945年 / 1901–1945';
+      return '1946年〜 / 1946 onward';
     }
     if (y <= -3000) return '紀元前3000年より前 / Before 3000 BC';
     if (y < 0) {
