@@ -156,6 +156,7 @@ THEME_EN = {
     "american-revolution": "American Revolutionary War", "french-revolution": "French Revolution",
     "northern-ireland": "The Troubles (Northern Ireland)", "basque": "Basque Independence Movement",
     "katyn": "Katyn Massacre", "gibraltar": "History of Gibraltar",
+    "algerian-war": "Algerian War of Independence",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -347,6 +348,9 @@ THEMES = [
     dict(id="gibraltar", icon="🪨", title="ジブラルタルの歴史", era="711〜現在",
          desc="地中海の出入り口にそびえる岩山。ターリクの上陸からイギリスの要塞、スペインとの300年の領土問題まで",
          related=["country/uk", "country/spain", "country/morocco", "country/malta", "civ/spanish-empire"]),
+    dict(id="algerian-war", icon="🇩🇿", title="アルジェリア戦争", era="1954〜1962",
+         desc="フランスからの独立をめぐる8年間の戦争。アルジェの戦い、拷問、ド・ゴール、そして今も続く記憶の争い",
+         related=["country/algeria", "country/france", "country/morocco", "country/egypt"]),
 ]
 
 AREA_META = {
