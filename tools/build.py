@@ -140,7 +140,7 @@ COUNTRY_EN = {
     "モルディブ": "Maldives", "中国": "China", "日本": "Japan", "韓国": "South Korea", "北朝鮮": "North Korea",
     "台湾": "Taiwan", "ベトナム": "Vietnam", "タイ": "Thailand", "カンボジア": "Cambodia", "ラオス": "Laos",
     "ミャンマー": "Myanmar", "マレーシア": "Malaysia", "シンガポール": "Singapore", "インドネシア": "Indonesia",
-    "フィリピン": "Philippines", "ブルネイ": "Brunei", "東ティモール": "Timor-Leste", "モンゴル": "Mongolia",
+    "フィリピン": "Philippines", "ブルネイ": "Brunei", "東ティモール": "Timor-Leste", "香港": "Hong Kong", "マカオ": "Macau", "モンゴル": "Mongolia",
     "カザフスタン": "Kazakhstan", "ウズベキスタン": "Uzbekistan", "キルギス": "Kyrgyzstan", "タジキスタン": "Tajikistan",
     "トルクメニスタン": "Turkmenistan", "アメリカ合衆国": "United States", "カナダ": "Canada", "メキシコ": "Mexico",
     "ペルー": "Peru", "ブラジル": "Brazil", "コロンビア": "Colombia", "ベネズエラ": "Venezuela", "パラグアイ": "Paraguay",
@@ -159,6 +159,8 @@ THEME_EN = {
     "algerian-war": "Algerian War of Independence",
     "intifada": "Intifada (Palestinian Uprisings)",
     "spanish-civil-war": "Spanish Civil War",
+    "opium-war": "Opium Wars",
+    "slave-trade": "Atlantic Slave Trade",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -257,6 +259,8 @@ COUNTRY_META = {
     "フィリピン": ("philippines", 14.599, 120.984),
     "ブルネイ": ("brunei", 4.903, 114.940),
     "東ティモール": ("timor-leste", -8.556, 125.560),
+    "香港": ("hong-kong", 22.282, 114.159),
+    "マカオ": ("macau", 22.199, 113.544),
 }
 
 # テーマページ（theme/<id>.html は手書き）。related に書いた文明・国のページに「関連テーマ」リンクが付く
@@ -359,6 +363,13 @@ THEMES = [
     dict(id="spanish-civil-war", icon="🇪🇸", title="スペイン内戦", era="1936〜1939",
          desc="共和国とフランコの反乱軍が戦った3年間。ゲルニカ、国際旅団、そして第二次世界大戦の前哨戦",
          related=["country/spain", "country/germany", "country/italy", "country/russia", "country/mexico", "country/france"]),
+    dict(id="opium-war", icon="🚬", title="アヘン戦争", era="1840〜1842／1856〜1860",
+         desc="茶とアヘンをめぐる英中の戦争。南京条約と香港割譲、そして中国の「屈辱の100年」の始まり",
+         related=["country/china", "country/hong-kong", "country/macau", "country/uk", "country/india", "country/japan"]),
+    dict(id="slave-trade", icon="⛓️", title="奴隷貿易", era="15世紀〜19世紀",
+         desc="約1250万人のアフリカの人びとが大西洋を越えて運ばれた歴史。三角貿易、中間航路、廃止運動、そして今に残るもの",
+         related=["country/portugal", "country/uk", "country/france", "country/spain", "country/brazil", "country/usa",
+                  "country/colombia", "country/south-africa", "civ/portuguese-empire", "civ/spanish-empire"]),
 ]
 
 AREA_META = {
