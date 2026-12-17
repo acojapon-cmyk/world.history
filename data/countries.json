@@ -15,6 +15,7 @@
   "prev": [
    "ottoman",
    "seljuk",
+   "byzantium",
    "hittite"
   ]
  },
@@ -299,6 +300,7 @@
   "lon": 23.728,
   "prev": [
    "greece",
+   "byzantium",
    "ottoman"
   ]
  },
@@ -624,6 +626,7 @@
   "lat": 42.698,
   "lon": 23.322,
   "prev": [
+   "byzantium",
    "ottoman"
   ]
  },
@@ -641,6 +644,7 @@
   "lat": 44.787,
   "lon": 20.457,
   "prev": [
+   "byzantium",
    "ottoman"
   ]
  },
@@ -765,6 +769,7 @@
   "lon": 21.425,
   "prev": [
    "hellenistic",
+   "byzantium",
    "ottoman"
   ]
  },
