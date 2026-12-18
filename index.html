@@ -6,7 +6,7 @@
 <title>世界史を知ろう</title>
 <meta name="description" content="文明・王国と国の歴史をエリア別・年代順に参照できるサイト">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="assets/style.css?v=20261216e">
+<link rel="stylesheet" href="assets/style.css?v=20261218a">
 </head>
 <body class="home">
   <header class="site-header">
@@ -37,288 +37,292 @@
 
   <section class="themes">
     <h2>🧭 テーマで見る <span class="en">Themes</span></h2>
-    <ul class="cards">
-      <li class="card area-theme">
+    <div class="theme-search">
+      <input id="theme-search" type="search" placeholder="テーマを語句で検索（例：難民、日本、1989）/ Search themes" aria-label="テーマを語句で検索">
+      <p id="theme-count" class="theme-count" hidden></p>
+    </div>
+    <ul class="cards" id="theme-cards">
+      <li class="card area-theme" data-id="age-of-discovery">
         <a href="theme/age-of-discovery.html">
           <span class="card-name">⛵ 大航海時代 <span class="en">Age of Discovery</span></span>
           <span class="card-era">15〜17世紀</span>
           <span class="card-legacy">コロンブス、ヴァスコ・ダ・ガマ、マゼラン。海の道で世界がひとつにつながった時代</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="diaspora">
         <a href="theme/diaspora.html">
           <span class="card-name">🕊️ ディアスポラ <span class="en">Diasporas</span></span>
           <span class="card-era">紀元前8世紀〜現在</span>
           <span class="card-legacy">故郷を離れ、世界に散らばった人びと。ユダヤ人、アフリカ系、華僑、日系人など</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="soviet-union">
         <a href="theme/soviet-union.html">
           <span class="card-name">🚩 ソビエト連邦 <span class="en">The Soviet Union</span></span>
           <span class="card-era">1917〜1991</span>
           <span class="card-legacy">ロシア革命から解体まで。世界初の社会主義国家と冷戦の時代</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="ww1">
         <a href="theme/ww1.html">
           <span class="card-name">⚔️ 第一次世界大戦 <span class="en">World War I</span></span>
           <span class="card-era">1914〜1918</span>
           <span class="card-legacy">サラエボの銃声から始まった初めての世界戦争。4つの帝国が消え、今の中東・東欧の国境が生まれた</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="ww2">
         <a href="theme/ww2.html">
           <span class="card-name">🌍 第二次世界大戦 <span class="en">World War II</span></span>
           <span class="card-era">1939〜1945</span>
           <span class="card-legacy">ナチス・ドイツの侵略から原爆と終戦まで。ホロコースト、国際連合、冷戦の始まり</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="pacific-war">
         <a href="theme/pacific-war.html">
           <span class="card-name">🌊 日中戦争・太平洋戦争 <span class="en">Second Sino-Japanese War and the Pacific War</span></span>
           <span class="card-era">1937〜1945</span>
           <span class="card-legacy">盧溝橋事件と中国大陸での戦いから、真珠湾、沖縄戦、広島・長崎、終戦まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="native-americans">
         <a href="theme/native-americans.html">
           <span class="card-name">🪶 ネイティブ・アメリカン（アメリカ先住民） <span class="en">Native Americans</span></span>
           <span class="card-era">先史時代〜現在</span>
           <span class="card-legacy">「アメリカインディアン」と呼ばれてきた北米先住民。多様な文化、強制移住と抵抗、そして今</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="balkans">
         <a href="theme/balkans.html">
           <span class="card-name">🏔️ バルカン半島 <span class="en">The Balkans</span></span>
           <span class="card-era">古代〜現在</span>
           <span class="card-legacy">「ヨーロッパの火薬庫」。ビザンツとオスマン、民族の独立、ユーゴスラビアの成立と解体</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="caribbean">
         <a href="theme/caribbean.html">
           <span class="card-name">🏝️ カリブ海地域 <span class="en">The Caribbean</span></span>
           <span class="card-era">先住民の時代〜現在</span>
           <span class="card-legacy">コロンブスの到着、砂糖と奴隷制、海賊、ハイチ革命、キューバ革命。世界史が詰まった島々</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="korean-war">
         <a href="theme/korean-war.html">
           <span class="card-name">🪖 朝鮮戦争 <span class="en">Korean War</span></span>
           <span class="card-era">1950〜1953</span>
           <span class="card-legacy">38度線を越えた北の攻撃から休戦まで。今も続く南北分断の始まり</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="vietnam-war">
         <a href="theme/vietnam-war.html">
           <span class="card-name">🚁 ベトナム戦争 <span class="en">Vietnam War</span></span>
           <span class="card-era">1955〜1975</span>
           <span class="card-legacy">独立戦争からアメリカの介入、反戦運動、サイゴン陥落と統一まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="afghan-war">
         <a href="theme/afghan-war.html">
           <span class="card-name">⛰️ アフガン戦争 <span class="en">Wars in Afghanistan</span></span>
           <span class="card-era">1979〜2021</span>
           <span class="card-legacy">ソ連の侵攻、タリバンの台頭、9・11とアメリカの20年戦争。中村哲の用水路</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="reformation">
         <a href="theme/reformation.html">
           <span class="card-name">✝️ 宗教改革と宗教戦争 <span class="en">Reformation and Wars of Religion</span></span>
           <span class="card-era">1517〜1648</span>
           <span class="card-legacy">ルターの95か条からユグノー戦争、三十年戦争まで。カトリックとプロテスタントの分裂</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="cossacks">
         <a href="theme/cossacks.html">
           <span class="card-name">🐎 コサック <span class="en">The Cossacks</span></span>
           <span class="card-era">15世紀〜現在</span>
           <span class="card-legacy">草原の自由な騎馬の戦士。ウクライナのヘトマン国家、シベリア征服、帝国の兵士、革命と弾圧</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="industrial-revolution">
         <a href="theme/industrial-revolution.html">
           <span class="card-name">🏭 産業革命 <span class="en">Industrial Revolution</span></span>
           <span class="card-era">18世紀後半〜20世紀初め</span>
           <span class="card-legacy">綿と蒸気機関から鉄道、電気、自動車へ。工業の時代の始まりと労働問題</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="cuban-missile-crisis">
         <a href="theme/cuban-missile-crisis.html">
           <span class="card-name">🇨🇺 キューバ革命とキューバ危機 <span class="en">Cuban Revolution and Cuban Missile Crisis</span></span>
           <span class="card-era">1953〜1962</span>
           <span class="card-legacy">カストロとゲバラの革命から、米ソが核戦争の寸前まで向き合った13日間、そして今のキューバまで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="american-revolution">
         <a href="theme/american-revolution.html">
           <span class="card-name">🦅 アメリカ独立戦争 <span class="en">American Revolutionary War</span></span>
           <span class="card-era">1775〜1783</span>
           <span class="card-legacy">「代表なくして課税なし」から独立宣言、ヨークタウンの勝利、合衆国憲法まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="french-revolution">
         <a href="theme/french-revolution.html">
           <span class="card-name">🇫🇷 フランス革命 <span class="en">French Revolution</span></span>
           <span class="card-era">1789〜1799</span>
           <span class="card-legacy">バスティーユ襲撃と人権宣言から、王の処刑、恐怖政治、ナポレオンの登場まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="northern-ireland">
         <a href="theme/northern-ireland.html">
           <span class="card-name">☘️ 北アイルランド紛争 <span class="en">The Troubles (Northern Ireland)</span></span>
           <span class="card-era">1968〜1998</span>
           <span class="card-legacy">カトリックとプロテスタント、アイルランドとイギリス。約3500人が亡くなった紛争と和平</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="basque">
         <a href="theme/basque.html">
           <span class="card-name">🏔️ バスク独立運動 <span class="en">Basque Independence Movement</span></span>
           <span class="card-era">1959〜2018</span>
           <span class="card-legacy">ヨーロッパ最古の言葉を守る人びと。ゲルニカ爆撃、ETAのテロ、そして武装闘争の終わり</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="katyn">
         <a href="theme/katyn.html">
           <span class="card-name">🌲 カチンの森虐殺事件 <span class="en">Katyn Massacre</span></span>
           <span class="card-era">1940</span>
           <span class="card-legacy">ソ連が約2万2000人のポーランド人将校や知識人を銃殺した事件と、50年続いたうそ</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="gibraltar">
         <a href="theme/gibraltar.html">
           <span class="card-name">🪨 ジブラルタルの歴史 <span class="en">History of Gibraltar</span></span>
           <span class="card-era">711〜現在</span>
           <span class="card-legacy">地中海の出入り口にそびえる岩山。ターリクの上陸からイギリスの要塞、スペインとの300年の領土問題まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="algerian-war">
         <a href="theme/algerian-war.html">
           <span class="card-name">🇩🇿 アルジェリア戦争 <span class="en">Algerian War of Independence</span></span>
           <span class="card-era">1954〜1962</span>
           <span class="card-legacy">フランスからの独立をめぐる8年間の戦争。アルジェの戦い、拷問、ド・ゴール、そして今も続く記憶の争い</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="intifada">
         <a href="theme/intifada.html">
           <span class="card-name">✊ インティファーダ <span class="en">Intifada (Palestinian Uprisings)</span></span>
           <span class="card-era">1987〜1993／2000〜2005</span>
           <span class="card-legacy">イスラエルの占領に対するパレスチナ人の二度の民衆蜂起。石の蜂起から自爆テロ、オスロ合意と分離壁まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="spanish-civil-war">
         <a href="theme/spanish-civil-war.html">
           <span class="card-name">🇪🇸 スペイン内戦 <span class="en">Spanish Civil War</span></span>
           <span class="card-era">1936〜1939</span>
           <span class="card-legacy">共和国とフランコの反乱軍が戦った3年間。ゲルニカ、国際旅団、そして第二次世界大戦の前哨戦</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="opium-war">
         <a href="theme/opium-war.html">
           <span class="card-name">🚬 アヘン戦争 <span class="en">Opium Wars</span></span>
           <span class="card-era">1840〜1842／1856〜1860</span>
           <span class="card-legacy">茶とアヘンをめぐる英中の戦争。南京条約と香港割譲、そして中国の「屈辱の100年」の始まり</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="slave-trade">
         <a href="theme/slave-trade.html">
           <span class="card-name">⛓️ 奴隷貿易 <span class="en">Atlantic Slave Trade</span></span>
           <span class="card-era">15世紀〜19世紀</span>
           <span class="card-legacy">約1250万人のアフリカの人びとが大西洋を越えて運ばれた歴史。三角貿易、中間航路、廃止運動、そして今に残るもの</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="cultural-revolution">
         <a href="theme/cultural-revolution.html">
           <span class="card-name">📕 文化大革命 <span class="en">Cultural Revolution</span></span>
           <span class="card-era">1966〜1976</span>
           <span class="card-legacy">毛沢東が若者たちを動員して始めた10年の政治運動。紅衛兵、四人組、そして失われた世代</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="tiananmen">
         <a href="theme/tiananmen.html">
           <span class="card-name">🏛️ 天安門事件 <span class="en">Tiananmen Square Protests and Massacre</span></span>
           <span class="card-era">1989</span>
           <span class="card-legacy">北京の天安門広場で民主化を求めた学生と市民を、軍が武力で鎮圧した事件</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="umbrella-movement">
         <a href="theme/umbrella-movement.html">
           <span class="card-name">☂️ 雨傘運動 <span class="en">Umbrella Movement</span></span>
           <span class="card-era">2014</span>
           <span class="card-legacy">本当の普通選挙を求めて、香港の若者たちが79日間道路を占拠した運動</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="arab-spring">
         <a href="theme/arab-spring.html">
           <span class="card-name">🌹 アラブの春 <span class="en">Arab Spring</span></span>
           <span class="card-era">2010〜2012</span>
           <span class="card-legacy">チュニジアから広がった民主化を求める民衆の抗議。独裁の崩壊と、その後の内戦や揺り戻し</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="orange-revolution">
         <a href="theme/orange-revolution.html">
           <span class="card-name">🍊 オレンジ革命 <span class="en">Orange Revolution</span></span>
           <span class="card-era">2004〜2005</span>
           <span class="card-legacy">不正選挙に抗議してキーウの独立広場を埋めたオレンジの人波。ウクライナの民主化と、ロシアとの対立の始まり</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="spanish-morocco">
         <a href="theme/spanish-morocco.html">
           <span class="card-name">🇪🇸 スペイン保護領モロッコ <span class="en">Spanish Protectorate in Morocco</span></span>
           <span class="card-era">1912〜1956</span>
           <span class="card-legacy">スペインが北モロッコを治めた44年間。リフ戦争とアヌアルの惨事、そしてスペイン内戦はここから始まった</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="kosovo-war">
         <a href="theme/kosovo-war.html">
           <span class="card-name">⚔️ コソボ紛争 <span class="en">Kosovo War</span></span>
           <span class="card-era">1998〜1999</span>
           <span class="card-legacy">セルビアとアルバニア系住民が争ったコソボの戦争。NATOの78日間の空爆、難民、そして2008年の独立宣言</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="kurds">
         <a href="theme/kurds.html">
           <span class="card-name">☀️ クルド人 <span class="en">The Kurds</span></span>
           <span class="card-era">古代〜現在</span>
           <span class="card-legacy">国を持たない世界最大の民族。トルコ・イラク・イラン・シリアに分けられたクルド人の歴史と、自治・独立をめぐる戦い</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="roma">
         <a href="theme/roma.html">
           <span class="card-name">🎻 ロマ（ジプシー） <span class="en">The Roma (Gypsies)</span></span>
           <span class="card-era">10世紀ごろ〜現在</span>
           <span class="card-legacy">インドから旅立ち、ヨーロッパ最大の少数民族となったロマ。「ジプシー」という呼び名、奴隷制、ナチスによる虐殺、今も続く差別</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="taliban">
         <a href="theme/taliban.html">
           <span class="card-name">🏳️ タリバン <span class="en">The Taliban</span></span>
           <span class="card-era">1994〜現在</span>
           <span class="card-legacy">アフガニスタンの内戦から生まれたイスラーム主義の勢力。2度の政権、アメリカとの20年の戦争、女子教育の禁止</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="islamic-state">
         <a href="theme/islamic-state.html">
           <span class="card-name">🏴 イスラム国（IS） <span class="en">Islamic State (ISIS)</span></span>
           <span class="card-era">2014〜2019（「カリフ国」）</span>
           <span class="card-legacy">イラクとシリアにまたがって「カリフ国」を名乗った過激派組織。虐殺とテロ、領土を失った後も続く活動</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="iranian-revolution">
         <a href="theme/iranian-revolution.html">
           <span class="card-name">🕌 イラン革命 <span class="en">Iranian Revolution</span></span>
           <span class="card-era">1978〜1979</span>
           <span class="card-legacy">王政を倒し、シーア派の法学者が治めるイスラム共和国をつくった革命。アメリカ大使館人質事件から2026年の戦争まで</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="iran-iraq-war">
         <a href="theme/iran-iraq-war.html">
           <span class="card-name">💥 イラン・イラク戦争 <span class="en">Iran–Iraq War</span></span>
           <span class="card-era">1980〜1988</span>
           <span class="card-legacy">革命直後のイランにイラクが攻め込んだ8年の戦争。化学兵器、タンカー戦争、そして何も変わらなかった国境</span>
         </a>
       </li>
-      <li class="card area-theme">
+      <li class="card area-theme" data-id="fall-of-assad">
         <a href="theme/fall-of-assad.html">
           <span class="card-name">🌅 アサド政権の崩壊 <span class="en">Fall of the Assad Regime</span></span>
           <span class="card-era">2024</span>
@@ -326,10 +330,12 @@
         </a>
       </li>
     </ul>
+    <p id="theme-no-hit" class="theme-count" hidden>見つかりませんでした。<span class="en">No results.</span></p>
   </section>
 
   <footer class="site-footer">
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
+  <script src="assets/theme-search.js?v=20261218b"></script>
 </body>
 </html>

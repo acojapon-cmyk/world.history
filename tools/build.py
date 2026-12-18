@@ -481,7 +481,7 @@ def page_head(title, prefix, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216e">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261218a">
 </head>
 """
 
@@ -543,21 +543,27 @@ def build_home(civs, countries):
 
   <section class="themes">
     <h2>🧭 テーマで見る <span class="en">Themes</span></h2>
-    <ul class="cards">
+    <div class="theme-search">
+      <input id="theme-search" type="search" placeholder="テーマを語句で検索（例：難民、日本、1989）/ Search themes" aria-label="テーマを語句で検索">
+      <p id="theme-count" class="theme-count" hidden></p>
+    </div>
+    <ul class="cards" id="theme-cards">
 {theme_cards()}
     </ul>
+    <p id="theme-no-hit" class="theme-count" hidden>見つかりませんでした。<span class="en">No results.</span></p>
   </section>
 
   <footer class="site-footer">
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
+  <script src="assets/theme-search.js?v=20261218b"></script>
 </body>
 </html>
 """
 
 
 def theme_cards(prefix=""):
-    return "\n".join(f"""      <li class="card area-theme">
+    return "\n".join(f"""      <li class="card area-theme" data-id="{t['id']}">
         <a href="{prefix}theme/{t['id']}.html">
           <span class="card-name">{t['icon']} {e(t['title'])} <span class="en">{e(THEME_EN.get(t['id'], ""))}</span></span>
           <span class="card-era">{e(t['era'])}</span>
@@ -935,6 +941,34 @@ def theme_links(ref):
 
 # ---------------------------------------------------------------- main
 
+def theme_search_index():
+    """テーマページの本文を、見出しごとに分けたテキストにして返す（トップの語句検索用）"""
+    out = []
+    for t in THEMES:
+        p = ROOT / "theme" / f"{t['id']}.html"
+        if not p.exists():
+            continue
+        src = p.read_text(encoding="utf-8")
+        m = re.search(r'<main class="civ-body">(.*?)</main>', src, re.S)
+        body = m.group(1) if m else src
+        body = re.sub(r'<nav class="series.*?</nav>', "", body, flags=re.S)
+        body = re.sub(r'<div class="map">.*?</div>', "", body, flags=re.S)
+        secs = []
+        parts = re.split(r'(<section class="facet"[^>]*>)', body)
+        def clean(x):
+            x = re.sub(r"<[^>]+>", " ", x)
+            return re.sub(r"\s+", " ", html.unescape(x)).strip()
+        secs.append({"h": "", "a": "", "t": clean(parts[0])})
+        for i in range(1, len(parts), 2):
+            head, rest = parts[i], parts[i + 1]
+            a = re.search(r'id="([^"]+)"', head)
+            h = re.search(r"<h2>(.*?)</h2>", rest, re.S)
+            secs.append({"h": clean(h.group(1)) if h else "", "a": a.group(1) if a else "",
+                         "t": clean(re.sub(r"<h2>.*?</h2>", "", rest, count=1, flags=re.S))})
+        out.append({"id": t["id"], "s": [x for x in secs if x["t"]]})
+    return out
+
+
 def main():
     wb = openpyxl.load_workbook(XLSX, data_only=True)
     civs = load_civs(wb)
@@ -948,6 +982,8 @@ def main():
         json.dumps(civs, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "data" / "countries.json").write_text(
         json.dumps(countries, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "data" / "theme-search.json").write_text(
+        json.dumps(theme_search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     made = 0
     for r in civs:
