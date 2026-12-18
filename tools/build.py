@@ -124,7 +124,7 @@ AREA_EN = {
 }
 
 COUNTRY_EN = {
-    "トルコ共和国": "Republic of Türkiye", "イラン": "Iran", "イラク": "Iraq", "サウジアラビア": "Saudi Arabia",
+    "トルコ共和国": "Republic of Türkiye", "イラン": "Iran", "イラク": "Iraq", "シリア": "Syria", "サウジアラビア": "Saudi Arabia",
     "イスラエル": "Israel", "エチオピア": "Ethiopia", "エジプト": "Egypt", "モロッコ": "Morocco", "アルジェリア": "Algeria",
     "南アフリカ": "South Africa", "イギリス": "United Kingdom", "フランス": "France", "スペイン": "Spain",
     "ポルトガル": "Portugal", "イタリア": "Italy", "マルタ": "Malta", "ギリシャ": "Greece", "ドイツ": "Germany",
@@ -168,6 +168,8 @@ THEME_EN = {
     "kosovo-war": "Kosovo War",
     "kurds": "The Kurds",
     "roma": "The Roma (Gypsies)",
+    "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
+    "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -175,6 +177,7 @@ COUNTRY_META = {
     "トルコ共和国": ("turkey", 39.933, 32.860),
     "イラン": ("iran", 35.689, 51.389),
     "イラク": ("iraq", 33.315, 44.366),
+    "シリア": ("syria", 33.513, 36.292),
     "サウジアラビア": ("saudi-arabia", 24.713, 46.675),
     "イスラエル": ("israel", 31.778, 35.235),
     "エチオピア": ("ethiopia", 9.030, 38.740),
@@ -404,6 +407,21 @@ THEMES = [
     dict(id="roma", icon="🎻", title="ロマ（ジプシー）", era="10世紀ごろ〜現在",
          desc="インドから旅立ち、ヨーロッパ最大の少数民族となったロマ。「ジプシー」という呼び名、奴隷制、ナチスによる虐殺、今も続く差別",
          related=["country/india", "country/romania", "country/hungary", "country/spain", "theme/ww2", "theme/diaspora"]),
+    dict(id="taliban", icon="🏳️", title="タリバン", era="1994〜現在",
+         desc="アフガニスタンの内戦から生まれたイスラーム主義の勢力。2度の政権、アメリカとの20年の戦争、女子教育の禁止",
+         related=["country/afghanistan", "country/pakistan", "theme/afghan-war", "theme/islamic-state", "country/usa"]),
+    dict(id="islamic-state", icon="🏴", title="イスラム国（IS）", era="2014〜2019（「カリフ国」）",
+         desc="イラクとシリアにまたがって「カリフ国」を名乗った過激派組織。虐殺とテロ、領土を失った後も続く活動",
+         related=["country/iraq", "country/syria", "theme/fall-of-assad", "theme/kurds", "theme/taliban", "theme/arab-spring"]),
+    dict(id="iranian-revolution", icon="🕌", title="イラン革命", era="1978〜1979",
+         desc="王政を倒し、シーア派の法学者が治めるイスラム共和国をつくった革命。アメリカ大使館人質事件から2026年の戦争まで",
+         related=["country/iran", "theme/iran-iraq-war", "country/usa", "country/israel", "theme/kurds"]),
+    dict(id="iran-iraq-war", icon="💥", title="イラン・イラク戦争", era="1980〜1988",
+         desc="革命直後のイランにイラクが攻め込んだ8年の戦争。化学兵器、タンカー戦争、そして何も変わらなかった国境",
+         related=["country/iran", "country/iraq", "theme/iranian-revolution", "theme/kurds", "country/saudi-arabia"]),
+    dict(id="fall-of-assad", icon="🌅", title="アサド政権の崩壊", era="2024",
+         desc="54年続いたアサド家の独裁が11日間で崩れた。シリア内戦の終わりと、新しいシリアの希望と不安",
+         related=["country/syria", "theme/arab-spring", "theme/islamic-state", "theme/kurds", "country/russia", "country/turkey"]),
 ]
 
 AREA_META = {
@@ -463,7 +481,7 @@ def page_head(title, prefix, desc):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#5b3a1e">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261216e">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261218a">
 </head>
 """
 
@@ -525,21 +543,27 @@ def build_home(civs, countries):
 
   <section class="themes">
     <h2>🧭 テーマで見る <span class="en">Themes</span></h2>
-    <ul class="cards">
+    <div class="theme-search">
+      <input id="theme-search" type="search" placeholder="テーマを語句で検索（例：難民、日本、1989）/ Search themes" aria-label="テーマを語句で検索">
+      <p id="theme-count" class="theme-count" hidden></p>
+    </div>
+    <ul class="cards" id="theme-cards">
 {theme_cards()}
     </ul>
+    <p id="theme-no-hit" class="theme-count" hidden>見つかりませんでした。<span class="en">No results.</span></p>
   </section>
 
   <footer class="site-footer">
     <p>年代はおおよその目安です（諸説あり）。</p>
   </footer>
+  <script src="assets/theme-search.js?v=20261218b"></script>
 </body>
 </html>
 """
 
 
 def theme_cards(prefix=""):
-    return "\n".join(f"""      <li class="card area-theme">
+    return "\n".join(f"""      <li class="card area-theme" data-id="{t['id']}">
         <a href="{prefix}theme/{t['id']}.html">
           <span class="card-name">{t['icon']} {e(t['title'])} <span class="en">{e(THEME_EN.get(t['id'], ""))}</span></span>
           <span class="card-era">{e(t['era'])}</span>
@@ -917,6 +941,34 @@ def theme_links(ref):
 
 # ---------------------------------------------------------------- main
 
+def theme_search_index():
+    """テーマページの本文を、見出しごとに分けたテキストにして返す（トップの語句検索用）"""
+    out = []
+    for t in THEMES:
+        p = ROOT / "theme" / f"{t['id']}.html"
+        if not p.exists():
+            continue
+        src = p.read_text(encoding="utf-8")
+        m = re.search(r'<main class="civ-body">(.*?)</main>', src, re.S)
+        body = m.group(1) if m else src
+        body = re.sub(r'<nav class="series.*?</nav>', "", body, flags=re.S)
+        body = re.sub(r'<div class="map">.*?</div>', "", body, flags=re.S)
+        secs = []
+        parts = re.split(r'(<section class="facet"[^>]*>)', body)
+        def clean(x):
+            x = re.sub(r"<[^>]+>", " ", x)
+            return re.sub(r"\s+", " ", html.unescape(x)).strip()
+        secs.append({"h": "", "a": "", "t": clean(parts[0])})
+        for i in range(1, len(parts), 2):
+            head, rest = parts[i], parts[i + 1]
+            a = re.search(r'id="([^"]+)"', head)
+            h = re.search(r"<h2>(.*?)</h2>", rest, re.S)
+            secs.append({"h": clean(h.group(1)) if h else "", "a": a.group(1) if a else "",
+                         "t": clean(re.sub(r"<h2>.*?</h2>", "", rest, count=1, flags=re.S))})
+        out.append({"id": t["id"], "s": [x for x in secs if x["t"]]})
+    return out
+
+
 def main():
     wb = openpyxl.load_workbook(XLSX, data_only=True)
     civs = load_civs(wb)
@@ -930,6 +982,8 @@ def main():
         json.dumps(civs, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "data" / "countries.json").write_text(
         json.dumps(countries, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "data" / "theme-search.json").write_text(
+        json.dumps(theme_search_index(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     made = 0
     for r in civs:
