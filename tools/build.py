@@ -124,7 +124,7 @@ AREA_EN = {
 }
 
 COUNTRY_EN = {
-    "トルコ共和国": "Republic of Türkiye", "イラン": "Iran", "イラク": "Iraq", "サウジアラビア": "Saudi Arabia",
+    "トルコ共和国": "Republic of Türkiye", "イラン": "Iran", "イラク": "Iraq", "シリア": "Syria", "サウジアラビア": "Saudi Arabia",
     "イスラエル": "Israel", "エチオピア": "Ethiopia", "エジプト": "Egypt", "モロッコ": "Morocco", "アルジェリア": "Algeria",
     "南アフリカ": "South Africa", "イギリス": "United Kingdom", "フランス": "France", "スペイン": "Spain",
     "ポルトガル": "Portugal", "イタリア": "Italy", "マルタ": "Malta", "ギリシャ": "Greece", "ドイツ": "Germany",
@@ -168,6 +168,8 @@ THEME_EN = {
     "kosovo-war": "Kosovo War",
     "kurds": "The Kurds",
     "roma": "The Roma (Gypsies)",
+    "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
+    "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -175,6 +177,7 @@ COUNTRY_META = {
     "トルコ共和国": ("turkey", 39.933, 32.860),
     "イラン": ("iran", 35.689, 51.389),
     "イラク": ("iraq", 33.315, 44.366),
+    "シリア": ("syria", 33.513, 36.292),
     "サウジアラビア": ("saudi-arabia", 24.713, 46.675),
     "イスラエル": ("israel", 31.778, 35.235),
     "エチオピア": ("ethiopia", 9.030, 38.740),
@@ -404,6 +407,21 @@ THEMES = [
     dict(id="roma", icon="🎻", title="ロマ（ジプシー）", era="10世紀ごろ〜現在",
          desc="インドから旅立ち、ヨーロッパ最大の少数民族となったロマ。「ジプシー」という呼び名、奴隷制、ナチスによる虐殺、今も続く差別",
          related=["country/india", "country/romania", "country/hungary", "country/spain", "theme/ww2", "theme/diaspora"]),
+    dict(id="taliban", icon="🏳️", title="タリバン", era="1994〜現在",
+         desc="アフガニスタンの内戦から生まれたイスラーム主義の勢力。2度の政権、アメリカとの20年の戦争、女子教育の禁止",
+         related=["country/afghanistan", "country/pakistan", "theme/afghan-war", "theme/islamic-state", "country/usa"]),
+    dict(id="islamic-state", icon="🏴", title="イスラム国（IS）", era="2014〜2019（「カリフ国」）",
+         desc="イラクとシリアにまたがって「カリフ国」を名乗った過激派組織。虐殺とテロ、領土を失った後も続く活動",
+         related=["country/iraq", "country/syria", "theme/fall-of-assad", "theme/kurds", "theme/taliban", "theme/arab-spring"]),
+    dict(id="iranian-revolution", icon="🕌", title="イラン革命", era="1978〜1979",
+         desc="王政を倒し、シーア派の法学者が治めるイスラム共和国をつくった革命。アメリカ大使館人質事件から2026年の戦争まで",
+         related=["country/iran", "theme/iran-iraq-war", "country/usa", "country/israel", "theme/kurds"]),
+    dict(id="iran-iraq-war", icon="💥", title="イラン・イラク戦争", era="1980〜1988",
+         desc="革命直後のイランにイラクが攻め込んだ8年の戦争。化学兵器、タンカー戦争、そして何も変わらなかった国境",
+         related=["country/iran", "country/iraq", "theme/iranian-revolution", "theme/kurds", "country/saudi-arabia"]),
+    dict(id="fall-of-assad", icon="🌅", title="アサド政権の崩壊", era="2024",
+         desc="54年続いたアサド家の独裁が11日間で崩れた。シリア内戦の終わりと、新しいシリアの希望と不安",
+         related=["country/syria", "theme/arab-spring", "theme/islamic-state", "theme/kurds", "country/russia", "country/turkey"]),
 ]
 
 AREA_META = {
