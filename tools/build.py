@@ -170,7 +170,7 @@ THEME_EN = {
     "roma": "The Roma (Gypsies)",
     "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
     "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
-    "germanic-migrations": "Migration Period (Germanic Migrations)",
+    "germanic-migrations": "Migration Period (Germanic Migrations)", "baltic-states": "The Baltic States",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -426,6 +426,9 @@ THEMES = [
     dict(id="germanic-migrations", icon="🏹", title="ゲルマン民族大移動", era="375〜6世紀",
          desc="フン人に押されたゲルマン系の人びとがローマ帝国に入り、西ローマ帝国が滅びた。今のヨーロッパの国々が生まれるまで",
          related=["civ/rome", "civ/byzantium", "civ/anglo-saxons", "civ/vikings", "country/france", "country/germany"]),
+    dict(id="baltic-states", icon="🤝", title="バルト三国", era="13世紀〜現在",
+         desc="大国にはさまれたエストニア・ラトビア・リトアニア。十字軍、ロシア帝国、ソ連による併合、歌と人間の鎖による独立回復",
+         related=["country/estonia", "country/latvia", "country/lithuania", "country/russia", "country/poland", "theme/soviet-union", "theme/ww2"]),
 ]
 
 AREA_META = {
