@@ -170,6 +170,7 @@ THEME_EN = {
     "roma": "The Roma (Gypsies)",
     "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
     "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
+    "germanic-migrations": "Migration Period (Germanic Migrations)",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -422,6 +423,9 @@ THEMES = [
     dict(id="fall-of-assad", icon="🌅", title="アサド政権の崩壊", era="2024",
          desc="54年続いたアサド家の独裁が11日間で崩れた。シリア内戦の終わりと、新しいシリアの希望と不安",
          related=["country/syria", "theme/arab-spring", "theme/islamic-state", "theme/kurds", "country/russia", "country/turkey"]),
+    dict(id="germanic-migrations", icon="🏹", title="ゲルマン民族大移動", era="375〜6世紀",
+         desc="フン人に押されたゲルマン系の人びとがローマ帝国に入り、西ローマ帝国が滅びた。今のヨーロッパの国々が生まれるまで",
+         related=["civ/rome", "civ/byzantium", "civ/anglo-saxons", "civ/vikings", "country/france", "country/germany"]),
 ]
 
 AREA_META = {
