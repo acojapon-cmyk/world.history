@@ -170,7 +170,7 @@ THEME_EN = {
     "roma": "The Roma (Gypsies)",
     "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
     "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
-    "germanic-migrations": "Migration Period (Germanic Migrations)", "baltic-states": "The Baltic States",
+    "germanic-migrations": "Migration Period (Germanic Migrations)", "baltic-states": "The Baltic States", "silk-road": "The Silk Road",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -430,6 +430,9 @@ THEMES = [
     dict(id="baltic-states", icon="🤝", title="バルト三国", era="13世紀〜現在",
          desc="大国にはさまれたエストニア・ラトビア・リトアニア。十字軍、ロシア帝国、ソ連による併合、歌と人間の鎖による独立回復",
          related=["country/estonia", "country/latvia", "country/lithuania", "country/russia", "country/poland", "theme/soviet-union", "theme/ww2"]),
+    dict(id="silk-road", icon="🐫", title="シルクロード", era="前2世紀〜15世紀",
+         desc="中国と地中海を結び、絹や紙、仏教やイスラームが行き来した東西交流の道。オアシスの町、遊牧の帝国、正倉院まで",
+         related=["civ/han", "civ/parthia", "civ/sasanian", "civ/gokturk", "civ/mongol-empire", "country/china", "country/uzbekistan", "country/kazakhstan", "country/kyrgyzstan", "country/tajikistan", "country/turkmenistan", "country/japan"]),
 ]
 
 AREA_META = {
