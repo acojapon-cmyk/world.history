@@ -170,7 +170,7 @@ THEME_EN = {
     "roma": "The Roma (Gypsies)",
     "taliban": "The Taliban", "islamic-state": "Islamic State (ISIS)", "iranian-revolution": "Iranian Revolution",
     "iran-iraq-war": "Iran–Iraq War", "fall-of-assad": "Fall of the Assad Regime",
-    "germanic-migrations": "Migration Period (Germanic Migrations)", "baltic-states": "The Baltic States", "silk-road": "The Silk Road",
+    "germanic-migrations": "Migration Period (Germanic Migrations)", "baltic-states": "The Baltic States", "silk-road": "The Silk Road", "camino-de-santiago": "Camino de Santiago (Way of St. James)",
 }
 
 # 近現代の国名 → (ページID, 緯度, 経度)  ※地図の印は首都
@@ -433,6 +433,9 @@ THEMES = [
     dict(id="silk-road", icon="🐫", title="シルクロード", era="前2世紀〜15世紀",
          desc="中国と地中海を結び、絹や紙、仏教やイスラームが行き来した東西交流の道。オアシスの町、遊牧の帝国、正倉院まで",
          related=["civ/han", "civ/parthia", "civ/sasanian", "civ/gokturk", "civ/mongol-empire", "country/china", "country/uzbekistan", "country/kazakhstan", "country/kyrgyzstan", "country/tajikistan", "country/turkmenistan", "country/japan"]),
+    dict(id="camino-de-santiago", icon="🐚", title="サンティアゴの巡礼", era="9世紀〜現在",
+         desc="聖ヤコブの墓をめざし、ヨーロッパ中から人びとが歩いた道。中世の黄金時代、衰えと復活、熊野古道との姉妹道",
+         related=["country/spain", "country/france", "country/portugal", "country/japan", "civ/spanish-empire", "theme/reformation"]),
 ]
 
 AREA_META = {
